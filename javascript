@@ -227,6 +227,7 @@ const HATER_STORAGE_KEY = "hv_shield_hater_hits";
 const MAX_HATER_HITS = 2;
 
 const shieldForm = document.getElementById("shieldForm");
+const submitBtn = shieldForm ? shieldForm.querySelector(".submit-btn") : null;
 const messageInput = document.getElementById("message");
 const langOverrideSelect = document.getElementById("lang_override");
 const statusMsg = document.getElementById("statusMsg");
@@ -236,6 +237,8 @@ const detectedLangInput = document.getElementById("detected_lang");
 const copyVoteBtn = document.getElementById("copyVoteBtn");
 const voteSampleText = document.getElementById("voteSampleText");
 const copyFeedback = document.getElementById("copyFeedback");
+
+let isSubmitting = false;
 
 function getHaterHits() {
   return Number(localStorage.getItem(HATER_STORAGE_KEY) || "0");
