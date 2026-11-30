@@ -104,7 +104,7 @@
 
       <!-- Hidden metadata para alam mo agad sa Proton Mail kung BUYER_LEAD -->
       <input type="hidden" id="lead_tag" name="lead_tag" value="GENERAL_CLEAN" />
-      <input type="hidden" name="_subject" value="HandleVault Q&A Inquiry" />
+      <input type="hidden" name="_subject" value="HandleVault Q&amp;A Inquiry" />
 
       <!-- Silent bot honeypot -->
       <div class="hp-field" aria-hidden="true">
@@ -120,17 +120,48 @@
 
   <script>
     const evilEmojis = [
-      "😈", "👿", "💀", "☠️", "🖕", "🤡", "🙄", "😒", "😏", "💩", "🔪", "💣", "🔫", "🧨", "👎"
+      "😈", "👿", "💀", "☠️", "🖕", "🤡", "🙄", "😒", "😏", "💩", "🔪", "💣", "🔫", "🧨", "👎", "👽", "🛸"
     ];
 
     const repeatHaterTerms = [
-      "thumbs down",
-      "thumb down",
-      "downvote",
-      "down vote",
-      "dislike",
-      "paulit ulit",
-      "paulit-ulit"
+      "thumbs down", "thumb down", "downvote", "down vote", "dislike",
+      "paulit ulit", "paulit-ulit"
+    ];
+
+    const globalHaterTerms = [
+      // Mars / Alien troll tags
+      "martian hater", "alien troll", "mars troll", "mars hater",
+
+      // Spanish
+      "idiota", "estupido", "estúpido", "basura", "mierda", "asco",
+      "imbecil", "imbécil", "amenaza", "matar", "hackear", "gratis",
+
+      // Indonesian / Malay
+      "bodoh", "tolol", "goblok", "sampah", "jelek", "ancaman", "bunuh", "minta",
+
+      // Japanese
+      "ばか", "バカ", "あほ", "アホ", "くそ", "クソ", "死ね", "きもい", "ハッキング",
+
+      // Korean
+      "바보", "멍청이", "쓰레기", "꺼져", "죽어", "해킹",
+
+      // French
+      "idiot", "nul", "merde", "menace", "pirater", "gratuit",
+
+      // German
+      "dumm", "scheisse", "scheiße", "drohung", "hacken", "kostenlos",
+
+      // Portuguese
+      "burro", "lixo", "ameaça", "hackear", "grátis",
+
+      // Russian
+      "идиот", "тупой", "мусор", "угроза", "взлом", "бесплатно",
+
+      // Hindi
+      "bewakoof", "bakwas", "kamina", "dhamki", "muft",
+
+      // Arabic
+      "غبي", "تافه", "تهديد", "اختراق", "مجانا"
     ];
 
     const buyerKeywords = [
@@ -146,6 +177,7 @@
     const blockedPatterns = [
       ...evilEmojis,
       ...repeatHaterTerms,
+      ...globalHaterTerms,
       "http://", "https://", "www.",
       "ransomware", "keylogger", "bruteforce", "brute force", "sql injection",
       "mang-hahack", "manghahack", "pangha-hack", "phishing", "malware", "trojan",
