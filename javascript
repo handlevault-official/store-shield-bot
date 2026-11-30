@@ -228,10 +228,14 @@ const MAX_HATER_HITS = 2;
 
 const shieldForm = document.getElementById("shieldForm");
 const messageInput = document.getElementById("message");
+const langOverrideSelect = document.getElementById("lang_override");
 const statusMsg = document.getElementById("statusMsg");
 const autoReplyBox = document.getElementById("autoReplyBox");
 const leadTagInput = document.getElementById("lead_tag");
 const detectedLangInput = document.getElementById("detected_lang");
+const copyVoteBtn = document.getElementById("copyVoteBtn");
+const voteSampleText = document.getElementById("voteSampleText");
+const copyFeedback = document.getElementById("copyFeedback");
 
 function getHaterHits() {
   return Number(localStorage.getItem(HATER_STORAGE_KEY) || "0");
@@ -254,6 +258,9 @@ function isRepeatHaterInput(rawText, lowerText) {
 }
 
 function detectLanguage(rawText, lowerText) {
+  const selectedLang = langOverrideSelect ? langOverrideSelect.value : "auto";
+  if (selectedLang && selectedLang !== "auto") return selectedLang;
+
   if (/[\u3040-\u30ff]/.test(rawText)) return "ja";
   if (/[\uac00-\ud7af]/.test(rawText)) return "ko";
   if (/[\u0400-\u04ff]/.test(rawText)) return "ru";
@@ -279,6 +286,29 @@ function detectLanguage(rawText, lowerText) {
   if (ptWords.some((w) => lowerText.includes(w))) return "pt";
 
   return "en";
+}
+
+if (copyVoteBtn && voteSampleText) {
+  copyVoteBtn.addEventListener("click", async () => {
+    const textToCopy = voteSampleText.textContent.trim();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(textToCopy);
+      } else {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = textToCopy;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+      }
+      messageInput.value = textToCopy;
+      copyFeedback.textContent = "Copied & loaded into message box!";
+    } catch (err) {
+      messageInput.value = textToCopy;
+      copyFeedback.textContent = "Loaded into message box!";
+    }
+  });
 }
 
 document.querySelectorAll(".chip").forEach((btn) => {
@@ -320,8 +350,8 @@ function renderInstantReply(tag, lang) {
     <p>${copy.membershipInfo}</p>
     ${tag === "SUBSCRIBER_VOTE" ? `<p>${copy.voteNote}</p>` : ""}
     <p>
-      <a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a> |
-      <a href="https://ko-fi.com/" target="_blank" rel="noopener">Ko-fi Page</a> |
+      <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a> |
+      <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">Ko-fi Page</a> |
       <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp Chat</a>
     </p>
   `;
