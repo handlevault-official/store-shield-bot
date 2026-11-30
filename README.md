@@ -1,6 +1,6 @@
 <div align="center">
 
-![HandleVault Store Shield](./assets/store-shield.png)
+![HandleVault Store Shield](./assets/store-shield.mp4)
 
 # HandleVault — Customer Q&A & Store Shield Bot
 
