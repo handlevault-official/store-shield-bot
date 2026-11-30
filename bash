@@ -1,24 +1,69 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Mga folder para sa malinis at tahimik na quarantine
 CLEAN_DIR="clean"
 QUARANTINE_DIR="quarantine"
 
 mkdir -p "$CLEAN_DIR" "$QUARANTINE_DIR"
 
-# Mga halimbawa ng toxic words at spam links (i-adjust ayon sa rules n'yo)
-BLOCKED_WORDS=(
-  "bobo"
-  "tanga"
-  "scam"
-  "fake"
+DEATH_WORDS=(
+  "death"
+  "die"
+  "kill"
+  "mamatay"
+  "patayin"
+)
+
+SEX_WORDS=(
+  "sex"
+  "xxx"
+  "porn"
+  "bold"
+  "libog"
+  "kantot"
+  "jakol"
+)
+
+DISEASE_WORDS=(
+  "disease"
+  "virus"
+  "infection"
+  "sakit"
+  "nakakahawa"
+  "covid"
+  "cancer"
+)
+
+LINK_WORDS=(
   "http://"
   "https://"
+  "www."
+)
+
+OFFENSIVE_WORDS=(
+  "bobo"
+  "tanga"
+  "gago"
+  "puta"
+  "ulol"
+  "scam"
+  "fake"
   "free money"
 )
 
-# Gamit: ./shield.sh "Magandang araw, available pa ba ang item na ito?"
+BUYER_KEYWORDS=(
+  "order"
+  "buy"
+  "price"
+  "magkano"
+  "available"
+  "stock"
+  "pa-order"
+  "pabili"
+  "shipping"
+  "delivery"
+)
+
 INPUT_TEXT="${1:-}"
 
 if [[ -z "$INPUT_TEXT" ]]; then
@@ -26,24 +71,66 @@ if [[ -z "$INPUT_TEXT" ]]; then
   exit 1
 fi
 
-# I-convert sa lowercase para madaling i-match ang keywords
 LOWER_TEXT="$(printf '%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-IS_TROLL=0
+REASON=""
 
-for word in "${BLOCKED_WORDS[@]}"; do
+for word in "${LINK_WORDS[@]}"; do
   if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-    IS_TROLL=1
+    REASON="blocked_link"
     break
   fi
 done
 
-if [[ "$IS_TROLL" -eq 1 ]]; then
-  # Tahimik na ilagay sa quarantine nang walang alert sa inyo
-  printf '[%s] %s\n' "$TIMESTAMP" "$INPUT_TEXT" >> "$QUARANTINE_DIR/filtered.log"
-  exit 0
-else
-  # I-save o ipasa lang ang matino / malinis na input
-  printf '[%s] %s\n' "$TIMESTAMP" "$INPUT_TEXT" >> "$CLEAN_DIR/approved.log"
-  printf 'APPROVED: %s\n' "$INPUT_TEXT"
+if [[ -z "$REASON" ]]; then
+  for word in "${DEATH_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_death"
+      break
+    fi
+  done
 fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${SEX_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_sex"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${DISEASE_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_disease"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${OFFENSIVE_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_offensive"
+      break
+    fi
+  done
+fi
+
+if [[ -n "$REASON" ]]; then
+  # Tahimik na log: timestamp at reason lang, walang alert at walang text ng troll
+  printf '[%s] reason=%s\n' "$TIMESTAMP" "$REASON" >> "$QUARANTINE_DIR/filtered.log"
+  exit 0
+fi
+
+TAG="GENERAL_CLEAN"
+for bword in "${BUYER_KEYWORDS[@]}"; do
+  if [[ "$LOWER_TEXT" == *"$bword"* ]]; then
+    TAG="BUYER_LEAD"
+    break
+  fi
+done
+
+printf '[%s] [%s] %s\n' "$TIMESTAMP" "$TAG" "$INPUT_TEXT" >> "$CLEAN_DIR/approved.log"
+printf '%s: %s\n' "$TAG" "$INPUT_TEXT"
