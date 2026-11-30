@@ -1,115 +1,229 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault — Official Catalog & Links</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 0 16px;
-      line-height: 1.5;
-      color: #1f2937;
-    }
-    .links a {
-      display: inline-block;
-      margin: 6px 8px 6px 0;
-      padding: 8px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      text-decoration: none;
-      color: #111827;
-    }
-    .box {
-      margin-top: 24px;
-      padding: 16px;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-    }
-    textarea {
-      width: 100%;
-      min-height: 90px;
-      padding: 10px;
-      margin-top: 8px;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 10px;
-      padding: 10px 16px;
-      cursor: pointer;
-    }
-    .status {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: #374151;
-    }
-  </style>
-</head>
-<body>
-  <h1>HandleVault</h1>
-  <p>Official catalog hub and verified contact channels.</p>
+#!/usr/bin/env bash
+set -euo pipefail
 
-  <div class="links">
-    <a href="https://handlevault-official.github.io/handlevault" target="_blank" rel="noopener">Catalog</a>
-    <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://www.tiktok.com/@handlevault.digital" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://www.instagram.com/edencrispsuite26?jplx=eXAwMmp0eWFoODRn" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/share/1BzebDa9g9/" target="_blank" rel="noopener">Facebook</a>
-    <a href="mailto:handlevault.digital@proton.me">Email</a>
-  </div>
+CLEAN_DIR="clean"
+QUARANTINE_DIR="quarantine"
 
-  <div class="box">
-    <h2>Send a Clean Inquiry</h2>
-    <form id="shieldForm">
-      <!-- Honeypot field para sa bots (nakatago sa totoong users) -->
-      <input type="text" name="company_website" id="company_website" style="display:none" tabindex="-1" autocomplete="off" />
+mkdir -p "$CLEAN_DIR" "$QUARANTINE_DIR"
 
-      <label for="message">Message / Question</label>
-      <textarea id="message" name="message" placeholder="Ask about catalog items, availability, or orders..." required></textarea>
-      <button type="submit">Check & Prepare Message</button>
-    </form>
-    <div id="statusMsg" class="status"></div>
-  </div>
+DEATH_WORDS=(
+  "death"
+  "die"
+  "kill"
+  "mamatay"
+  "patayin"
+)
 
-  <script>
-    const blockedPatterns = [
-      "http://",
-      "https://",
-      "www.",
-      "bobo",
-      "tanga",
-      "scam",
-      "fake",
-      "free money"
-    ];
+SEX_WORDS=(
+  "sex"
+  "xxx"
+  "porn"
+  "bold"
+  "libog"
+  "kantot"
+  "jakol"
+)
 
-    const form = document.getElementById("shieldForm");
-    const statusMsg = document.getElementById("statusMsg");
+DISEASE_WORDS=(
+  "disease"
+  "virus"
+  "infection"
+  "sakit"
+  "nakakahawa"
+  "covid"
+  "cancer"
+)
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+PUTDOWN_WORDS=(
+  "wala kang mararating"
+  "walang mararating"
+  "walang utang na loob"
+  "walang kwenta"
+  "walang silbi"
+  "walang alam"
+  "walang hiya"
+  "walanghiya"
+  "walang modo"
+  "talunan"
+  "loser"
+  "basura"
+  "d basura"
+  "di basura"
+  "hindi basura"
+  "parang basura"
+  "basurang"
+  "pangit"
+  "ang pangit"
+  "panget"
+  "ang panget"
+  "d pangit"
+  "di pangit"
+  "hindi pangit"
+  "chaka"
+  "shonget"
+  "nakakadiri"
+  "kadiri"
+  "ampaw"
+  "hampas lupa"
+  "traydor"
+  "sinungaling"
+  "manloloko"
+  "papansin"
+  "inggit"
+  "inggitera"
+  "inggitero"
+  "mayabang"
+  "ambisyosa"
+  "ambisyoso"
+  "pabida"
+  "pa-victim"
+  "sira ulo"
+  "baliw"
+  "loko"
+)
 
-      const honeypot = document.getElementById("company_website").value.trim();
-      const rawText = document.getElementById("message").value.trim();
-      const lowerText = rawText.toLowerCase();
+BEGGING_WORDS=(
+  "pahingi naman"
+  "pahingi"
+  "pengeng"
+  "penge"
+  "pashare"
+  "paambon"
+  "hingi"
+  "palibre kami"
+  "palibre"
+  "pa-libre"
+  "libre naman"
+  "libre mo"
+  "may pera ka na"
+  "may pera ka"
+  "gcash mo"
+  "pa-gcash"
+  "send gcash"
+  "pasa load"
+  "paload"
+  "pautang"
+)
 
-      // Tahimik na i-drop kung may bot honeypot o blocked words/links
-      const hasBlocked = blockedPatterns.some((term) => lowerText.includes(term));
+LINK_WORDS=(
+  "http://"
+  "https://"
+  "www."
+)
 
-      if (honeypot !== "" || hasBlocked || rawText.length < 3) {
-        form.reset();
-        statusMsg.textContent = "Received.";
-        return;
-      }
+OFFENSIVE_WORDS=(
+  "bobo"
+  "tanga"
+  "gago"
+  "puta"
+  "ulol"
+  "kupal"
+  "buwisit"
+  "leche"
+  "punyeta"
+  "scam"
+  "fake"
+  "free money"
+)
 
-      // Halimbawa: i-open ang WhatsApp message link na may malinis na inquiry
-      const encoded = encodeURIComponent(rawText);
-      statusMsg.textContent = "Clean inquiry ready. Opening WhatsApp...";
-      window.open(`https://wa.me/message/BSTIZAOJHDBXK1?text=${encoded}`, "_blank", "noopener");
-      form.reset();
-    });
-  </script>
-</body>
-</html>
+BUYER_KEYWORDS=(
+  "order"
+  "buy"
+  "price"
+  "magkano"
+  "available"
+  "stock"
+  "pa-order"
+  "pabili"
+  "shipping"
+  "delivery"
+)
+
+INPUT_TEXT="${1:-}"
+
+if [[ -z "$INPUT_TEXT" ]]; then
+  echo "Gamit: $0 \"mensahe o comment na iche-check\""
+  exit 1
+fi
+
+LOWER_TEXT="$(printf '%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
+TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
+REASON=""
+
+for word in "${LINK_WORDS[@]}"; do
+  if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+    REASON="blocked_link"
+    break
+  fi
+done
+
+if [[ -z "$REASON" ]]; then
+  for word in "${DEATH_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_death"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${SEX_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_sex"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${DISEASE_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_disease"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${PUTDOWN_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_putdown"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${BEGGING_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_begging"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${OFFENSIVE_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_offensive"
+      break
+    fi
+  done
+fi
+
+if [[ -n "$REASON" ]]; then
+  # Tahimik na log: timestamp at reason lang, walang alert at walang text ng nagpadala
+  printf '[%s] reason=%s\n' "$TIMESTAMP" "$REASON" >> "$QUARANTINE_DIR/filtered.log"
+  exit 0
+fi
+
+TAG="GENERAL_CLEAN"
+for bword in "${BUYER_KEYWORDS[@]}"; do
+  if [[ "$LOWER_TEXT" == *"$bword"* ]]; then
+    TAG="BUYER_LEAD"
+    break
+  fi
+done
+
+printf '[%s] [%s] %s\n' "$TIMESTAMP" "$TAG" "$INPUT_TEXT" >> "$CLEAN_DIR/approved.log"
+printf '%s: %s\n' "$TAG" "$INPUT_TEXT"
