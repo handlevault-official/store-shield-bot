@@ -6,6 +6,35 @@ QUARANTINE_DIR="quarantine"
 
 mkdir -p "$CLEAN_DIR" "$QUARANTINE_DIR"
 
+THREAT_WORDS=(
+  "gripuhan kita"
+  "gripuhan"
+  "sasaktan kita"
+  "bubugbugin"
+  "susugurin"
+  "babarilin"
+  "sasaksakin"
+  "papatayin"
+  "lagot ka"
+  "humanda ka"
+)
+
+DRUGS_TERROR_WORDS=(
+  "terrorist"
+  "terorista"
+  "pasasabugin"
+  "bomba"
+  "bomb"
+  "drugs"
+  "droga"
+  "shabu"
+  "marijuana"
+  "weed"
+  "kush"
+  "adik"
+  "nananabog"
+)
+
 DEATH_WORDS=(
   "death"
   "die"
@@ -15,6 +44,12 @@ DEATH_WORDS=(
 )
 
 SEX_WORDS=(
+  "hubad na picture"
+  "hubad na video"
+  "nakahubad"
+  "hubad"
+  "nudes"
+  "nude"
   "sex"
   "xxx"
   "porn"
@@ -35,6 +70,19 @@ DISEASE_WORDS=(
 )
 
 PUTDOWN_WORDS=(
+  "mental bullying"
+  "bullying"
+  "nag iinsult"
+  "nag-iinsult"
+  "nangiinsulto"
+  "insulting video"
+  "insulting picture"
+  "insulting photo"
+  "mata na pula"
+  "pula ang mata"
+  "namumula ang mata"
+  "mukhang sabog"
+  "sabog"
   "utak ipis"
   "utak biya"
   "utak talangka"
@@ -173,7 +221,7 @@ if [[ -z "$INPUT_TEXT" ]]; then
   exit 1
 fi
 
-LOWER_TEXT="$(printf '\%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
+LOWER_TEXT="$(printf '%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 REASON=""
 
@@ -183,6 +231,24 @@ for word in "${LINK_WORDS[@]}"; do
     break
   fi
 done
+
+if [[ -z "$REASON" ]]; then
+  for word in "${THREAT_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_threat"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${DRUGS_TERROR_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_drugs_terror"
+      break
+    fi
+  done
+fi
 
 if [[ -z "$REASON" ]]; then
   for word in "${DEATH_WORDS[@]}"; do
