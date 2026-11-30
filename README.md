@@ -3,18 +3,18 @@
 ![HandleVault Store Shield](./assets/store-shield.png)
 
 <details>
-<summary><strong>MVP & Limits</strong></summary>
+<summary><strong>Quick Shield &amp; Bot Overview</strong></summary>
 
 <br>
 
-- [x] Customer inquiry form sent through Formspree
-- [x] 12-language auto-detection with a manual override
+- [x] Customer inquiry form sent through Formspree (`https://formspree.io/f/mljbypvo`)
+- [x] 12-language auto-detection with a manual override (`lang_override`)
 - [x] Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
-- [x] Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit
+- [x] Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit (`localStorage` max `2` hits)
 - [x] Supporter vote helper and FAQ accordion
 - [x] Free hosting on GitHub Pages, no backend
 
-**Limits:** the shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
+**Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
 
 </details>
 
@@ -28,22 +28,25 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 </div>
 
-<details>
-<summary><strong>Features</strong></summary>
+## MVP & Limits
 
-<br>
+- [x] Customer inquiry form sent through Formspree
+- [x] 12-language auto-detection with a manual override
+- [x] Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
+- [x] Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit
+- [x] Supporter vote helper and FAQ accordion
+- [x] Free hosting on GitHub Pages, no backend
+
+**Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
+
+## Features
 
 - **Multilingual:** `tl`, `en`, `es`, `id`, `ja`, `ko`, `fr`, `de`, `pt`, `ru`, `hi`, `ar`, plus a manual dropdown (`lang_override`).
-- **Lead and contest tagging:** each submission carries `lead_tag` and `detected_lang`.
-- **Silent shielding:** blocked input only ever gets the reply `"Received."`
-- **Supporter vote helper:** quick-action chips and a copyable vote message.
+- **Lead and contest tagging:** Each submission carries `lead_tag` and `detected_lang`.
+- **Silent shielding:** Blocked input only ever gets the reply `"Received."`
+- **Supporter vote helper:** Quick-action chips and a copyable vote message.
 
-</details>
-
-<details>
-<summary><strong>How the shield works</strong></summary>
-
-<br>
+## How the Shield Works
 
 | Check | Catches | Result |
 |---|---|---|
@@ -53,12 +56,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 | Repeat hater limit | More than `2` hits in `localStorage` | `"Received."` |
 | Clean submission | Everything else | Tagged and sent to Formspree |
 
-</details>
-
-<details>
-<summary><strong>Channels and endpoints</strong></summary>
-
-<br>
+## Channels and Endpoints
 
 - **Form backend (Formspree):** `https://formspree.io/f/mljbypvo`
 - **Recipient email:** `handlevault.digital@proton.me`
@@ -66,19 +64,12 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 - **Ko-fi:** `https://ko-fi.com/handlevaultofficial`
 - **WhatsApp:** `https://wa.me/message/BSTIZAOJHDBXK1`
 
-</details>
-
-<details>
-<summary><strong>Deploy on GitHub Pages</strong></summary>
-
-<br>
+## Deploy on GitHub Pages
 
 1. Put `index.html`, `README.md`, and `./assets/store-shield.png` in the repo root.
 2. Confirm `handlevault.digital@proton.me` as the recipient for form `mljbypvo` in Formspree.
 3. Go to `Settings` → `Pages`, pick the branch and the root (`/`) folder.
 4. Test with a clean inquiry, then confirm that blocked or repeat-hater input returns `"Received."`
-
-</details>
 
 ---
 
