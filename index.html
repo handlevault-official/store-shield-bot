@@ -81,17 +81,18 @@
     <h2>HandleVault Q&amp;A</h2>
     <p>May tanong ka ba tungkol sa produkto, presyo, stock, web app, membership, o order? Mag-iwan ng malinaw na tanong dito.</p>
 
-    <div class="chips" aria-label="Quick Buyer Questions">
+    <div class="chips" aria-label="Quick Buyer and Supporter Buttons">
       <button type="button" class="chip" data-text="Magkano po ito at available pa ba? 🛍️">Magkano &amp; Stock?</button>
       <button type="button" class="chip" data-text="Pa-order po, paano ang delivery? 📦">Paano mag-order?</button>
       <button type="button" class="chip" data-text="May stock pa po ba nito ngayon? 👍">Availability</button>
+      <button type="button" class="chip" data-text="Subscriber vote and likes for HandleVault international contest! ❤️✨">Subscriber Vote ❤️</button>
     </div>
 
     <form id="shieldForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
       <label for="buyer_email">Email mo (para sa automated reply):</label>
       <input type="email" id="buyer_email" name="email" placeholder="you@example.com" required />
 
-      <label for="message">Tanong tungkol sa Web App, Presyo, o Membership:</label>
+      <label for="message">Tanong tungkol sa Web App, Presyo, Membership, o Contest Vote:</label>
       <textarea id="message" name="message" rows="3" placeholder="Halimbawa: Magkano ang Web App o membership? 😊" required></textarea>
 
       <div class="emoji-bar" aria-label="Good Emojis">
@@ -100,9 +101,11 @@
         <button type="button" class="emoji-btn" data-emoji="👍">👍</button>
         <button type="button" class="emoji-btn" data-emoji="🙏">🙏</button>
         <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+        <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+        <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
       </div>
 
-      <!-- Hidden metadata para alam mo agad sa Proton Mail kung BUYER_LEAD -->
+      <!-- Hidden metadata para alam mo agad sa Proton Mail kung BUYER_LEAD o SUBSCRIBER_VOTE -->
       <input type="hidden" id="lead_tag" name="lead_tag" value="GENERAL_CLEAN" />
       <input type="hidden" name="_subject" value="HandleVault Q&amp;A Inquiry" />
 
@@ -167,6 +170,11 @@
     const buyerKeywords = [
       "order", "buy", "price", "magkano", "available", "stock",
       "pa-order", "pabili", "shipping", "delivery", "membership", "member", "app", "web app"
+    ];
+
+    const contestKeywords = [
+      "vote", "votes", "voted", "subscriber", "sub", "like", "likes",
+      "heart", "hearts", "contest", "international", "support", "bot contest"
     ];
 
     const buyerEmojis = [
@@ -257,19 +265,27 @@
     });
 
     function classifyMessage(rawText, lowerText) {
-      const hasWord = buyerKeywords.some((term) => lowerText.includes(term));
-      const hasEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
-      return (hasWord || hasEmoji) ? "BUYER_LEAD" : "GENERAL_CLEAN";
+      const hasBuyerWord = buyerKeywords.some((term) => lowerText.includes(term));
+      const hasContestWord = contestKeywords.some((term) => lowerText.includes(term));
+      const hasGoodEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
+
+      if (hasBuyerWord) return "BUYER_LEAD";
+      if (hasContestWord || hasGoodEmoji) return "SUBSCRIBER_VOTE";
+      return "GENERAL_CLEAN";
     }
 
     function renderInstantReply(tag) {
-      const prefix = tag === "BUYER_LEAD"
-        ? "Salamat sa inquiry mo (BUYER_LEAD)!"
-        : "Salamat sa tanong mo!";
+      let heading = "Salamat sa tanong mo!";
+      if (tag === "BUYER_LEAD") {
+        heading = "Salamat sa inquiry mo (BUYER_LEAD)!";
+      } else if (tag === "SUBSCRIBER_VOTE") {
+        heading = "Salamat sa subscriber vote at likes mo para sa HandleVault (SUBSCRIBER_VOTE) ❤️✨!";
+      }
 
       autoReplyBox.innerHTML = `
-        <p><strong>${prefix}</strong></p>
+        <p><strong>${heading}</strong></p>
         <p>Para sa Web Apps at Membership ng HandleVault, pwede ka mag-checkout o mag-subscribe sa Gumroad o Ko-fi, o mag-message nang direkta sa WhatsApp / Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
+        <p>Kung nag-vote o nag-like ka para sa international contest ng HandleVault, maraming salamat sa suporta ng ating subscribers 👍❤️!</p>
         <p>
           <a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a> |
           <a href="https://ko-fi.com/" target="_blank" rel="noopener">Ko-fi Page</a> |
