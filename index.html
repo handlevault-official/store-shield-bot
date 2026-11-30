@@ -325,6 +325,36 @@
         membershipInfo: "A assinatura da HandleVault oferece acesso para membros e novidades de web apps via Gumroad ou Ko-fi, ou pelo WhatsApp e Proton Mail (<code>handlevault.digital@proton.me</code>).",
         voteNote: "Obrigado pelo apoio e votos no concurso internacional 👍❤️!"
       },
+      ru: {
+        sent: "Отправлено в HandleVault. Вот автоматический ответ:",
+        errorSend: "Ошибка при отправке. Вы также можете написать на handlevault.digital@proton.me.",
+        offline: "Сейчас нет подключения. Вы также можете написать на handlevault.digital@proton.me.",
+        buyerHead: "Спасибо за запрос по Web App или подписке (BUYER_LEAD)!",
+        voteHead: "Спасибо за голос подписчика и лайки для HandleVault (SUBSCRIBER_VOTE) ❤️✨!",
+        cleanHead: "Быстрый ответ бота HandleVault о подписке:",
+        membershipInfo: "Подписка HandleVault открывает доступ для участников и обновления web-приложений через Gumroad или Ko-fi, а также через WhatsApp или Proton Mail (<code>handlevault.digital@proton.me</code>).",
+        voteNote: "Спасибо за поддержку и голоса в международном конкурсе 👍❤️!"
+      },
+      hi: {
+        sent: "HandleVault को भेज दिया गया है। यहाँ तुरंत स्वचालित उत्तर है:",
+        errorSend: "भेजने में समस्या हुई। आप handlevault.digital@proton.me पर भी ईमेल कर सकते हैं।",
+        offline: "अभी कनेक्शन नहीं है। आप handlevault.digital@proton.me पर भी ईमेल कर सकते हैं।",
+        buyerHead: "Web App / Membership प्रश्न के लिए धन्यवाद (BUYER_LEAD)!",
+        voteHead: "HandleVault के लिए सब्सक्राइबर वोट और लाइक्स के लिए धन्यवाद (SUBSCRIBER_VOTE) ❤️✨!",
+        cleanHead: "Membership पर HandleVault बॉट का त्वरित उत्तर:",
+        membershipInfo: "HandleVault Membership से आपको मेंबर एक्सेस, वेब ऐप अपडेट और मार्गदर्शन मिलता है। आप Gumroad या Ko-fi पर जुड़ सकते हैं, या WhatsApp व Proton Mail (<code>handlevault.digital@proton.me</code>) पर संपर्क कर सकते हैं।",
+        voteNote: "अंतरराष्ट्रीय प्रतियोगिता में वोट और लाइक्स से समर्थन देने के लिए धन्यवाद 👍❤️!"
+      },
+      ar: {
+        sent: "تم الإرسال إلى HandleVault. إليك الرد الفوري التلقائي:",
+        errorSend: "حدثت مشكلة أثناء الإرسال. يمكنك أيضًا مراسلة handlevault.digital@proton.me.",
+        offline: "لا يوجد اتصال حاليًا. يمكنك أيضًا مراسلة handlevault.digital@proton.me.",
+        buyerHead: "شكرًا لاستفسارك حول تطبيق الويب أو العضوية (BUYER_LEAD)!",
+        voteHead: "شكرًا لتصويت المشتركين والإعجابات لصالح HandleVault (SUBSCRIBER_VOTE) ❤️✨!",
+        cleanHead: "إجابة بوت HandleVault السريعة حول العضوية:",
+        membershipInfo: "تمنحك عضوية HandleVault وصول الأعضاء وتحديثات تطبيقات الويب عبر Gumroad أو Ko-fi، أو عبر WhatsApp وProton Mail (<code>handlevault.digital@proton.me</code>).",
+        voteNote: "شكرًا لدعمكم وتصويتكم في المسابقة الدولية 👍❤️!"
+      },
       en: {
         sent: "Sent to HandleVault. Here is your instant automated reply:",
         errorSend: "There was a problem sending your message. You can also email handlevault.digital@proton.me.",
@@ -357,15 +387,22 @@
       return nextHits;
     }
 
+    function textContainsTerm(rawText, lowerText, term) {
+      return rawText.includes(term) || lowerText.includes(term.toLowerCase());
+    }
+
     function isRepeatHaterInput(rawText, lowerText) {
       const hasThumbsDown = rawText.includes("👎");
-      const hasDownvoteWord = repeatHaterTerms.some((term) => lowerText.includes(term));
+      const hasDownvoteWord = repeatHaterTerms.some((term) => textContainsTerm(rawText, lowerText, term));
       return hasThumbsDown || hasDownvoteWord;
     }
 
     function detectLanguage(rawText, lowerText) {
       if (/[\u3040-\u30ff]/.test(rawText)) return "ja";
       if (/[\uac00-\ud7af]/.test(rawText)) return "ko";
+      if (/[\u0400-\u04ff]/.test(rawText)) return "ru";
+      if (/[\u0900-\u097f]/.test(rawText)) return "hi";
+      if (/[\u0600-\u06ff]/.test(rawText)) return "ar";
 
       const tlWords = ["magkano", "paano", "sumali", "salamat", "tanong", "pa-order", "pabili", "ano", "po", "naman", "gusto", "bayad"];
       if (tlWords.some((w) => lowerText.includes(w))) return "tl";
@@ -445,12 +482,7 @@
       const haterSignal = isRepeatHaterInput(rawText, lowerText);
       const currentHits = haterSignal ? recordHaterHit() : getHaterHits();
 
-      const hasBlocked = blockedPatterns.some((term) => {
-        if (evilEmojis.includes(term)) {
-          return rawText.includes(term);
-        }
-        return lowerText.includes(term);
-      });
+      const hasBlocked = blockedPatterns.some((term) => textContainsTerm(rawText, lowerText, term));
 
       if (honeypot !== "" || hasBlocked || rawText.length < 3 || !buyerEmail || currentHits > MAX_HATER_HITS) {
         shieldForm.reset();
