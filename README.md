@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="./assets/store-shield.png" alt="HandleVault Store Shield" width="760" />
+<img
+  src="./assets/store-shield.png"
+  alt="HandleVault Store Shield"
+  style="width: 100%; max-width: 680px; height: auto; border-radius: 12px; display: block; margin: 0.75rem 0 1rem;"
+/>
 
 # HandleVault — Customer Q&A & Store Shield Bot
 
