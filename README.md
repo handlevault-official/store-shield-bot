@@ -3,25 +3,17 @@
 ![HandleVault Store Shield](./assets/store-shield.png)
 
 <details>
-<summary>Quick Shield & Bot Overview</summary>
+<summary><strong>HandleVault — Customer Q&A & Store Shield Bot</strong></summary>
 
-- Customer inquiry form sent through Formspree (`https://formspree.io/f/mljbypvo`)
-- 12-language auto-detection with a manual override (`lang_override`)
-- Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
-- Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit (`localStorage` max `2` hits)
-- Supporter vote helper and FAQ accordion
-- Free hosting on GitHub Pages, no backend
-- **Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
-
-</details>
-
-# HandleVault — Customer Q&A & Store Shield Bot
+<br>
 
 Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
 
 [Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
 
 **Open 24/7 · Replies Saturdays only**
+
+</details>
 
 </div>
 
