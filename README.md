@@ -2,13 +2,8 @@
 
 ![HandleVault Store Shield](./assets/store-shield.png)
 
-# HandleVault — Customer Q&A & Store Shield Bot
-
-Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
-
-[Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
-
-**Open 24/7 · Replies Saturdays only**
+<details>
+<summary><strong>MVP & Limits</strong></summary>
 
 <br>
 
@@ -78,7 +73,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 <br>
 
-1. Put `index.html`, `README.md`, and `./assets/store-shield.mp4` in the repo root.
+1. Put `index.html`, `README.md`, and `./assets/store-shield.png` in the repo root.
 2. Confirm `handlevault.digital@proton.me` as the recipient for form `mljbypvo` in Formspree.
 3. Go to `Settings` → `Pages`, pick the branch and the root (`/`) folder.
 4. Test with a clean inquiry, then confirm that blocked or repeat-hater input returns `"Received."`
