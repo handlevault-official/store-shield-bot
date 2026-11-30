@@ -1,10 +1,6 @@
 <div align="center">
 
-<img
-  src="./assets/store-shield.png"
-  alt="HandleVault Store Shield"
-  style="width: 100%; max-width: 680px; height: auto; border-radius: 12px; display: block; margin: 0.75rem 0 1rem;"
-/>
+![HandleVault Store Shield](./assets/store-shield.png)
 
 # HandleVault — Customer Q&A & Store Shield Bot
 
@@ -17,7 +13,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 </div>
 
 <details>
-<summary><strong>MVP &amp; Limits</strong></summary>
+<summary><strong>MVP & Limits</strong></summary>
 
 <br>
 
