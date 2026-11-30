@@ -48,6 +48,10 @@ const buyerKeywords = [
   "pa-order", "pabili", "shipping", "delivery", "membership", "member", "app", "web app"
 ];
 
+const contestKeywords = [
+  "vote", "votes", "like", "likes", "heart", "hearts", "contest", "support", "bot contest"
+];
+
 const buyerEmojis = [
   "🛍️", "🛒", "📦", "💳", "💰", "💵", "💸", "🏷️", "🚚",
   "😊", "🙂", "😁", "👍", "🙏", "❤️", "💖", "✨", "🌟", "✅", "💬"
@@ -136,19 +140,27 @@ document.querySelectorAll(".emoji-btn").forEach((btn) => {
 });
 
 function classifyMessage(rawText, lowerText) {
-  const hasWord = buyerKeywords.some((term) => lowerText.includes(term));
-  const hasEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
-  return (hasWord || hasEmoji) ? "BUYER_LEAD" : "GENERAL_CLEAN";
+  const hasBuyerWord = buyerKeywords.some((term) => lowerText.includes(term));
+  const hasContestWord = contestKeywords.some((term) => lowerText.includes(term));
+  const hasGoodEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
+
+  if (hasBuyerWord) return "BUYER_LEAD";
+  if (hasContestWord || hasGoodEmoji) return "CONTEST_SUPPORTER";
+  return "GENERAL_CLEAN";
 }
 
 function renderInstantReply(tag) {
-  const prefix = tag === "BUYER_LEAD"
-    ? "Salamat sa inquiry mo (BUYER_LEAD)!"
-    : "Salamat sa tanong mo!";
+  let heading = "Salamat sa tanong mo!";
+  if (tag === "BUYER_LEAD") {
+    heading = "Salamat sa inquiry mo (BUYER_LEAD)!";
+  } else if (tag === "CONTEST_SUPPORTER") {
+    heading = "Salamat sa suporta, likes, at hearts (CONTEST_SUPPORTER) ❤️✨!";
+  }
 
   autoReplyBox.innerHTML = `
-    <p><strong>${prefix}</strong></p>
+    <p><strong>${heading}</strong></p>
     <p>Para sa Web Apps at Membership ng HandleVault, pwede ka mag-checkout o mag-subscribe sa Gumroad o Ko-fi, o mag-message nang direkta sa WhatsApp / Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
+    <p>Kung sumusuporta ka sa likes, hearts, o votes ng HandleVault, salamat sa malinis at positibong suporta 👍❤️!</p>
     <p>
       <a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a> |
       <a href="https://ko-fi.com/" target="_blank" rel="noopener">Ko-fi Page</a> |
