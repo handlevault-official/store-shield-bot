@@ -34,6 +34,54 @@ DISEASE_WORDS=(
   "cancer"
 )
 
+PUTDOWN_WORDS=(
+  "wala kang mararating"
+  "walang mararating"
+  "walang utang na loob"
+  "walang kwenta"
+  "walang silbi"
+  "walang alam"
+  "walang hiya"
+  "walanghiya"
+  "walang modo"
+  "talunan"
+  "loser"
+  "basura"
+  "d basura"
+  "di basura"
+  "hindi basura"
+  "parang basura"
+  "basurang"
+  "pangit"
+  "ang pangit"
+  "panget"
+  "ang panget"
+  "d pangit"
+  "di pangit"
+  "hindi pangit"
+  "chaka"
+  "shonget"
+  "nakakadiri"
+  "kadiri"
+  "ampaw"
+  "hampas lupa"
+  "traydor"
+  "sinungaling"
+  "manloloko"
+  "papansin"
+  "inggit"
+  "inggitera"
+  "inggitero"
+  "mayabang"
+  "ambisyosa"
+  "ambisyoso"
+  "pabida"
+  "pa-victim"
+  "sira ulo"
+  "baliw"
+  "loko"
+)
+
 LINK_WORDS=(
   "http://"
   "https://"
@@ -46,6 +94,10 @@ OFFENSIVE_WORDS=(
   "gago"
   "puta"
   "ulol"
+  "kupal"
+  "buwisit"
+  "leche"
+  "punyeta"
   "scam"
   "fake"
   "free money"
@@ -104,6 +156,15 @@ if [[ -z "$REASON" ]]; then
   for word in "${DISEASE_WORDS[@]}"; do
     if [[ "$LOWER_TEXT" == *"$word"* ]]; then
       REASON="blocked_disease"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${PUTDOWN_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_putdown"
       break
     fi
   done
