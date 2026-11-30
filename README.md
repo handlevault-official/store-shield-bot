@@ -3,7 +3,7 @@
 ![HandleVault Store Shield](./assets/store-shield.png)
 
 <details>
-<summary><strong>Quick Shield & Bot Overview</strong></summary>
+<summary>Quick Shield & Bot Overview</summary>
 
 - Customer inquiry form sent through Formspree (`https://formspree.io/f/mljbypvo`)
 - 12-language auto-detection with a manual override (`lang_override`)
