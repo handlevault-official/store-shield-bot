@@ -1,9 +1,14 @@
 <div align="center">
 
-<video src="./assets/store-shield.mp4" autoplay loop muted playsinline width="760"></video>
+![HandleVault Store Shield](./assets/store-shield.png)
 
-<details>
-<summary><strong>Quick Overview &amp; Shield Details</strong></summary>
+# HandleVault — Customer Q&A & Store Shield Bot
+
+Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
+
+[Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
+
+**Open 24/7 · Replies Saturdays only**
 
 <br>
 
