@@ -12,7 +12,10 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 </div>
 
-## MVP
+<details>
+<summary><strong>MVP &amp; Limits</strong></summary>
+
+<br>
 
 - [x] Customer inquiry form sent through Formspree
 - [x] 12-language auto-detection with a manual override
@@ -23,12 +26,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 **Limits:** the shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
 
-## Visual Previews
-
-<p align="center">
-  <img src="./assets/chatbot-flow.png" alt="Automated Q&A and Inquiry Flow" width="48%" />
-  <img src="./assets/order-tracking.png" alt="Mobile Order and Delivery Tracking View" width="24%" />
-</p>
+</details>
 
 <details>
 <summary><strong>Features</strong></summary>
@@ -75,7 +73,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 <br>
 
-1. Put `index.html`, `README.md`, and your `assets/` images in the repo root.
+1. Put `index.html`, `README.md`, and `./assets/store-shield.png` in the repo root.
 2. Confirm `handlevault.digital@proton.me` as the recipient for form `mljbypvo` in Formspree.
 3. Go to `Settings` → `Pages`, pick the branch and the root (`/`) folder.
 4. Test with a clean inquiry, then confirm that blocked or repeat-hater input returns `"Received."`
