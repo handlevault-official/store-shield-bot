@@ -3,36 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault — Customer Q&amp;A &amp; Store Shield</title>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta name="description" content="HandleVault &amp; Crisp Suite: apps, repositories, store, social channels, future Ko-fi rewards, customer Q&amp;A shield, and support links in one hub." />
+  <meta property="og:title" content="HandleVault &amp; Crisp Suite" />
+  <meta property="og:description" content="Crisp Suite, Crisp Pixel and Garden of Eden apps, repos, store, social channels, future Ko-fi rewards, customer Q&amp;A, and support links." />
+  <meta property="og:image" content="./assets/handlevault-store-night.png" />
+  <title>HandleVault &amp; Crisp Suite</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui, sans-serif' font-size='28' font-weight='700'%3EHV%3C/text%3E%3C/svg%3E"
+  />
   <style>
     :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --surface: #f9fafb;
-      --border: #e5e7eb;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #111827;
-      --accent-hover: #1f2937;
+      --bg: #0b0d14;
+      --panel: #131722;
+      --surface-alt: #191f2e;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #262c3d;
+      --suite: #f59e0b;
+      --pixel: #06b6d4;
+      --eden: #22c55e;
+      --gum: #ec4899;
+      --neon: #ff4fa3;
     }
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 720px;
-      margin: 2rem auto;
-      padding: 0 1rem 2.5rem;
-      line-height: 1.55;
-      color: var(--text);
+      margin: 0;
+      padding: 32px 18px 40px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .qa-card {
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .intro { margin-bottom: 20px; }
+    .intro h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .intro p { margin: 0; color: var(--muted); }
+    .meta-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .meta-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    /* ===== Store (night) with flickering OPEN sign ===== */
+    .store {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--panel);
+      margin-bottom: 14px;
+    }
+    .store img { display: block; width: 100%; height: auto; }
+
+    .open-sign {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 22px;
+      border: 3px solid var(--neon);
+      border-radius: 12px;
+      background: rgba(26, 16, 36, 0.88);
+      color: #ffe9f4;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 4.6vw, 2rem);
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
+      box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
+      animation: neon-flicker 4.2s infinite;
+    }
+    @keyframes neon-flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
+        box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
+      }
+      20%, 24%, 55% {
+        opacity: 0.45;
+        text-shadow: none;
+        box-shadow: none;
+      }
+    }
+
+    .store-note {
+      margin: 0 0 24px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .store-note strong { color: var(--text); }
+
+    .scene-box,
+    .error-404-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+    .scene-box { margin-bottom: 24px; }
+    .scene-box img,
+    .error-404-box img { display: block; width: 100%; height: auto; }
+
+    .img-fallback {
+      display: none;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    h2 { font-size: 1.1rem; margin: 28px 0 12px; }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      text-align: left;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .btn:hover { border-color: var(--text); }
+    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    .btn.suite { border-color: var(--suite); color: var(--suite); }
+    .btn.suite:hover, .btn.suite:focus-visible { background: var(--suite); color: #111827; }
+    .btn.pixel { border-color: var(--pixel); color: var(--pixel); }
+    .btn.pixel:hover, .btn.pixel:focus-visible { background: var(--pixel); color: #041f26; }
+    .btn.eden { border-color: var(--eden); color: var(--eden); }
+    .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
+
+    .btn.gum { border-color: var(--gum); color: var(--gum); }
+    .btn.gum:hover, .btn.gum:focus-visible { background: var(--gum); color: #2a0615; }
+
+    .app-list { display: grid; gap: 10px; }
+    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .app-row .btn.buy { width: auto; white-space: nowrap; text-align: center; }
+
+    /* ===== Future Ko-fi Rewards Panel ===== */
+    .rewards-card {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      background: var(--panel);
+    }
+    .rewards-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: var(--eden);
+    }
+    .rewards-card p {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .rewards-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .rewards-list li { margin-bottom: 0.35rem; }
+    .rewards-subnote {
+      margin-top: 0.7rem !important;
+      margin-bottom: 0 !important;
+      font-size: 0.84rem !important;
+      color: var(--muted) !important;
+    }
+
+    /* ===== Customer Q&A & Store Shield Card ===== */
+    .qa-card {
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 1.5rem;
-      background: var(--card);
-      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .brand-bar {
       display: flex;
@@ -46,10 +227,11 @@
     }
     .brand-title {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.6rem;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: 0.02em;
     }
     .shield-badge {
@@ -58,53 +240,57 @@
       gap: 0.35rem;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
-      background: #eef2ff;
-      color: #1e1b4b;
-      font-size: 0.8rem;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--pixel);
+      font-size: 0.78rem;
       font-weight: 600;
     }
     .quick-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      font-size: 0.88rem;
+      gap: 0.55rem;
+      font-size: 0.86rem;
     }
     .quick-links a {
       color: var(--text);
       text-decoration: none;
-      padding: 0.28rem 0.65rem;
+      padding: 0.25rem 0.65rem;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--surface-alt);
     }
     .quick-links a:hover {
-      background: #f3f4f6;
+      border-color: var(--text);
     }
-    h1 {
-      margin: 0.25rem 0 0.4rem;
-      font-size: 1.5rem;
+    .qa-card h2.qa-heading {
+      margin: 0.2rem 0 0.4rem;
+      font-size: 1.4rem;
       line-height: 1.25;
     }
     .subtitle {
       margin: 0 0 1rem;
       color: var(--muted);
-      font-size: 0.96rem;
-    }
-    .offer-box, .contest-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem 1.05rem;
-      margin: 0.85rem 0;
       font-size: 0.94rem;
     }
+    .offer-box, .contest-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+    .offer-box a, .faq-section a, #autoReplyBox a, .rewards-card a {
+      color: var(--pixel);
+    }
     .contest-quote {
-      background: var(--card);
-      border: 1px dashed #cbd5e1;
+      background: var(--bg);
+      border: 1px dashed #374151;
       border-radius: 8px;
       padding: 0.65rem 0.85rem;
       margin: 0.55rem 0 0.7rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text);
     }
     .chips, .emoji-bar {
@@ -113,37 +299,47 @@
       gap: 0.5rem;
       margin: 0.75rem 0;
     }
-    button.chip, button.emoji-btn, button.secondary-btn {
-      border: 1px solid #d1d5db;
-      background: var(--surface);
+    .qa-card button.chip,
+    .qa-card button.emoji-btn,
+    .qa-card button.secondary-btn {
+      border: 1px solid #374151;
+      background: var(--surface-alt);
       color: var(--text);
       border-radius: 999px;
       padding: 0.38rem 0.8rem;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: background-color 0.15s ease;
+      font-size: 0.86rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    button.chip:hover, button.emoji-btn:hover, button.secondary-btn:hover {
-      background: #e5e7eb;
+    .qa-card button.chip:hover,
+    .qa-card button.emoji-btn:hover,
+    .qa-card button.secondary-btn:hover {
+      background: #22293d;
+      border-color: var(--pixel);
     }
-    label {
+    .qa-card label {
       display: block;
       margin-top: 0.8rem;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    textarea, input[type="text"], input[type="email"], select {
+    .qa-card textarea,
+    .qa-card input[type="text"],
+    .qa-card input[type="email"],
+    .qa-card select {
       width: 100%;
-      padding: 0.72rem 0.8rem;
-      border: 1px solid #d1d5db;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #374151;
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       margin-top: 0.35rem;
-      background: var(--card);
+      background: var(--bg);
       color: var(--text);
     }
-    textarea:focus, input:focus, select:focus {
-      outline: 2px solid #111827;
+    .qa-card textarea:focus,
+    .qa-card input:focus,
+    .qa-card select:focus {
+      outline: 2px solid var(--pixel);
       outline-offset: 1px;
     }
     .submit-btn {
@@ -151,14 +347,14 @@
       padding: 0.8rem 1.35rem;
       border: 0;
       border-radius: 10px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.98rem;
-      font-weight: 600;
+      background: var(--eden);
+      color: #052e16;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
     }
     .submit-btn:hover:not(:disabled) {
-      background: var(--accent-hover);
+      filter: brightness(1.06);
     }
     .submit-btn:disabled {
       opacity: 0.65;
@@ -172,16 +368,17 @@
     }
     #statusMsg {
       margin-top: 0.8rem;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: #374151;
+      color: var(--text);
     }
     #autoReplyBox {
       margin-top: 0.8rem;
       padding: 0.95rem 1.05rem;
       border-radius: 12px;
-      background: var(--surface);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
+      font-size: 0.92rem;
     }
     #autoReplyBox:empty {
       display: none;
@@ -191,128 +388,313 @@
       border-top: 1px solid var(--border);
       padding-top: 1.1rem;
     }
-    .faq-section h2 {
+    .faq-section h3 {
       margin: 0 0 0.75rem;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
-    details {
+    .qa-card details {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.7rem 0.9rem;
       margin-bottom: 0.65rem;
-      background: #fafafa;
+      background: var(--surface-alt);
     }
-    summary {
+    .qa-card summary {
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.95rem;
-    }
-    details p {
-      margin: 0.55rem 0 0;
       font-size: 0.92rem;
+    }
+    .qa-card details p {
+      margin: 0.55rem 0 0;
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .error-404-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-color: var(--pixel);
+    }
+    .error-404-box.show { display: block; }
+    .error-404-box img { border-radius: 10px; }
+
+    .rights {
+      margin-top: 28px;
+      border-left: 3px solid var(--eden);
+      padding-left: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .qa-card button.chip,
+      .qa-card button.emoji-btn,
+      .qa-card button.secondary-btn { transition: none; }
+      .open-sign { animation: none; }
     }
   </style>
 </head>
 <body>
-  <main class="qa-card" aria-label="HandleVault Customer Q&amp;A">
-    <div class="brand-bar">
-      <div class="brand-title">
-        <span>HANDLEVAULT • STORE SHIELD</span>
-        <span class="shield-badge">🛡️ Protected Q&amp;A</span>
+  <main class="container">
+    <header class="intro">
+      <h1>HandleVault &amp; Crisp Suite</h1>
+      <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, social channels, at repositories.</p>
+      <div class="meta-row" aria-label="Hub status">
+        <span class="meta-pill">Joined last month</span>
+        <span class="meta-pill">Open 24/7</span>
+        <span class="meta-pill">Replies Saturdays only</span>
       </div>
-      <nav class="quick-links" aria-label="HandleVault Channels">
-        <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
-        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">Ko-fi</a>
-        <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp</a>
-      </nav>
-    </div>
+    </header>
 
-    <h1>HandleVault Customer Q&amp;A</h1>
-    <p class="subtitle">Have a question about web apps, pricing, availability, membership, or international contest votes? Ask in any supported language.</p>
-
-    <div class="offer-box">
-      <strong>Web Apps &amp; Membership:</strong> Get access to HandleVault web apps, updates, and member perks through Gumroad (<a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">vaultkeeper117.gumroad.com</a>) or Ko-fi (<a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">ko-fi.com/handlevaultofficial</a>), or send your question directly here.
-    </div>
-
-    <div class="contest-box" aria-label="International Contest Subscriber Support">
-      <strong>International Contest — Likes, Hearts &amp; Subscriber Votes:</strong>
-      <div class="contest-quote" id="voteSampleText">Subscriber vote and likes for HandleVault international contest! ❤️✨👍</div>
-      <button type="button" class="secondary-btn" id="copyVoteBtn">Copy Supporter Vote Text</button>
-      <span id="copyFeedback" role="status" style="margin-left:0.5rem;font-size:0.88rem;color:#374151;"></span>
-    </div>
-
-    <div class="chips" aria-label="Quick Buyer and Supporter Prompts">
-      <button type="button" class="chip" data-text="How much is the membership and how do I join? 🛍️">Membership Q&amp;A</button>
-      <button type="button" class="chip" data-text="How does web app delivery work after ordering? 📦">How to Order</button>
-      <button type="button" class="chip" data-text="Is this currently available right now? 👍">Availability</button>
-      <button type="button" class="chip" data-text="Subscriber vote and likes for HandleVault international contest! ❤️✨">Subscriber Vote ❤️</button>
-    </div>
-
-    <form id="shieldForm" action="https://formspree.io/f/mljbypvo" method="POST">
-      <label for="lang_override">Reply Language:</label>
-      <select id="lang_override" name="lang_override">
-        <option value="auto" selected>Auto-Detect</option>
-        <option value="en">English</option>
-        <option value="tl">Tagalog / Filipino</option>
-        <option value="es">Español</option>
-        <option value="id">Bahasa Indonesia</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="pt">Português</option>
-        <option value="ru">Русский</option>
-        <option value="hi">हिन्दी</option>
-        <option value="ar">العربية</option>
-      </select>
-
-      <label for="buyer_email">Your Email (for your automated reply):</label>
-      <input type="email" id="buyer_email" name="email" placeholder="you@example.com" required />
-
-      <label for="message">Question about Web Apps, Pricing, Membership, or Contest Vote:</label>
-      <textarea id="message" name="message" rows="3" placeholder="Example: How does HandleVault membership work? 😊" required></textarea>
-
-      <div class="emoji-bar" aria-label="Good Emojis">
-        <button type="button" class="emoji-btn" data-emoji="🛍️">🛍️</button>
-        <button type="button" class="emoji-btn" data-emoji="📦">📦</button>
-        <button type="button" class="emoji-btn" data-emoji="👍">👍</button>
-        <button type="button" class="emoji-btn" data-emoji="🙏">🙏</button>
-        <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
-        <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
-        <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
-      </div>
-
-      <!-- Hidden metadata for Proton Mail routing & classification -->
-      <input type="hidden" id="lead_tag" name="lead_tag" value="GENERAL_CLEAN" />
-      <input type="hidden" id="detected_lang" name="detected_lang" value="en" />
-      <input type="hidden" name="_subject" value="HandleVault Q&amp;A Inquiry" />
-
-      <!-- Silent bot honeypot -->
-      <div class="hp-field" aria-hidden="true">
-        <label for="company_website">Website</label>
-        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <button type="submit" class="submit-btn">Send &amp; Get Instant Reply</button>
-      <p id="statusMsg" role="status"></p>
-      <div id="autoReplyBox"></div>
-    </form>
-
-    <section class="faq-section" aria-label="Frequently Asked Questions">
-      <h2>Quick FAQ</h2>
-      <details>
-        <summary>How do web app delivery and membership work?</summary>
-        <p>After subscribing or checking out on Gumroad (<a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">vaultkeeper117.gumroad.com</a>) or Ko-fi (<a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">ko-fi.com/handlevaultofficial</a>), you receive access or member details for your tier, and you can reach out via WhatsApp or Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
-      </details>
-      <details>
-        <summary>How can subscribers support the international contest?</summary>
-        <p>Click <strong>Subscriber Vote ❤️</strong> or copy the supporter text above, submit a clean message with positive emojis (<code>❤️</code>, <code>✨</code>, <code>👍</code>), and it will be tagged automatically as <code>SUBSCRIBER_VOTE</code>.</p>
-      </details>
+    <section class="store" aria-label="HandleVault store, open 24/7">
+      <img
+        src="./assets/handlevault-store-night.png"
+        alt="HandleVault store at night with glowing OPEN and 24/7 neon signs"
+        width="1280"
+        height="640"
+        data-fallback="store-fallback"
+      />
+      <div class="open-sign" role="status">OPEN</div>
+      <p class="img-fallback" id="store-fallback">Image not available.</p>
     </section>
+    <p class="store-note">
+      <strong>Bukas 24/7</strong> ang mga web apps (<strong>Joined last month</strong>). Ang mga reply sa messages at support ay <strong>tuwing Sabado lang</strong>.
+    </p>
+
+    <section class="scene-box" aria-label="HandleVault scene">
+      <img
+        src="./assets/handlevault-scene-en.png"
+        alt="HandleVault and Crisp Suite scene showing Crisp Suite EN/TL, Crisp Pixel, and Garden of Eden"
+        width="1280"
+        height="640"
+        data-fallback="scene-fallback"
+      />
+      <p class="img-fallback" id="scene-fallback">Image not available.</p>
+    </section>
+
+    <h2 id="h-socials">Socials, Ads, Views, Likes &amp; Watching</h2>
+    <nav class="links-grid" aria-labelledby="h-socials">
+      <a class="btn pixel" href="https://www.tiktok.com/@handlevault.digital" target="_blank" rel="noopener noreferrer">TikTok · @handlevault.digital</a>
+      <a class="btn eden" href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener noreferrer">WhatsApp · Direct Chat (wa.me)</a>
+      <a class="btn suite" href="https://www.instagram.com/edencrispsuite26?jplx=eXAwMmp0eWFoODRn" target="_blank" rel="noopener noreferrer">Instagram · @edencrispsuite26</a>
+      <a class="btn gum" href="https://www.facebook.com/share/1BzebDa9g9/" target="_blank" rel="noopener noreferrer">Facebook · HandleVault Page</a>
+    </nav>
+
+    <h2 id="h-vercel">Vercel Apps</h2>
+    <nav class="links-grid" aria-labelledby="h-vercel">
+      <a class="btn suite" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">Arawan Petsa Peligro</a>
+      <a class="btn suite" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">Daily Reset Planner</a>
+      <a class="btn pixel" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">Kuryente Check</a>
+      <a class="btn eden" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">Garden of Eden Notebook</a>
+      <a class="btn pixel" href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">Delusional Invite Studio</a>
+      <a class="btn pixel" href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">Reimagined Couscous</a>
+    </nav>
+
+    <h2 id="h-github">GitHub Crisp Apps &amp; Hubs</h2>
+    <div class="app-list" role="list" aria-labelledby="h-github">
+      <div class="app-row" role="listitem">
+        <a class="btn eden" href="https://handlevault-official.github.io/handlevault" target="_blank" rel="noopener noreferrer">handlevault · Main Hub</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/store-shield-bot/" target="_blank" rel="noopener noreferrer">store-shield-bot · Customer Q&amp;A</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn eden" href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn pixel" href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+      </div>
+    </div>
+
+    <h2 id="h-store">Ko-fi, Future Rewards, Email &amp; 404</h2>
+    <nav class="links-grid" aria-labelledby="h-store">
+      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
+      <a class="btn suite" href="mailto:handlevault.digital@proton.me">Email — handlevault.digital@proton.me</a>
+      <a class="btn pixel" href="https://handlevault-official.github.io/store-shield-bot/" target="_blank" rel="noopener noreferrer">404 / Fallback · store-shield-bot</a>
+      <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
+    </nav>
+
+    <section class="rewards-card" id="kofi-future-rewards" aria-label="Ko-fi Future Rewards Plan">
+      <h3>Ko-fi Future Rewards (Planned / Supporter Funnel)</h3>
+      <p>
+        Direktang dumadaan sa <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">ko-fi.com/handlevaultofficial</a> ang mga tips, shop items, at memberships. Ang views, likes, watch time, at ads mula sa TikTok, Instagram, Facebook, at WhatsApp ay nagsisilbing traffic/awareness funnel—hindi awtomatikong nagsi-sync o nagdo-double ng payout sa Ko-fi.
+      </p>
+      <ul class="rewards-list">
+        <li><strong>Tier 1 — Early Supporter (Future Perk):</strong> Supporter shoutout / early notes kapag lumago ang views, likes, at watch time sa social channels.</li>
+        <li><strong>Tier 2 — Crisp App &amp; Gate Bundle (Future Perk):</strong> Bundle access o member updates para sa mga nag-support sa Ko-fi habang nag-e-expand ang apps.</li>
+        <li><strong>Tier 3 — Community &amp; Contest Milestone Reward (Future Perk):</strong> Bonus updates o priority Q&amp;A queue (replies every Saturday) kapag naabot ang target supporter at engagement milestones.</li>
+      </ul>
+      <p class="rewards-subnote">
+        <em>Note:</em> Planned future rewards ito at hindi guaranteed automatic earnings mula sa views, likes, o ads.
+      </p>
+    </section>
+
+    <section class="error-404-box" id="panel-404" aria-label="404 page preview">
+      <img
+        src="./assets/404.png"
+        alt="HandleVault 404 page illustration"
+        loading="lazy"
+        data-fallback="img404-fallback"
+      />
+      <p class="img-fallback" id="img404-fallback">Image not available.</p>
+    </section>
+
+    <section class="qa-card" id="customer-qa" aria-label="HandleVault Customer Q&amp;A">
+      <div class="brand-bar">
+        <div class="brand-title">
+          <span>HANDLEVAULT • STORE SHIELD</span>
+          <span class="shield-badge">🛡️ Protected Q&amp;A</span>
+        </div>
+        <nav class="quick-links" aria-label="HandleVault Channels">
+          <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+          <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+          <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </nav>
+      </div>
+
+      <h2 class="qa-heading">HandleVault Customer Q&amp;A</h2>
+      <p class="subtitle">Have a question about web apps, pricing, availability, membership, or international contest votes? Ask in any supported language.</p>
+
+      <div class="offer-box">
+        <strong>Web Apps &amp; Membership:</strong> Get access to HandleVault web apps, updates, and member perks through Gumroad (<a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">vaultkeeper117.gumroad.com</a>) or Ko-fi (<a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">ko-fi.com/handlevaultofficial</a>), or send your question directly here.
+      </div>
+
+      <div class="contest-box" aria-label="International Contest Subscriber Support">
+        <strong>International Contest — Likes, Hearts &amp; Subscriber Votes:</strong>
+        <div class="contest-quote" id="voteSampleText">Subscriber vote and likes for HandleVault international contest! ❤️✨👍</div>
+        <button type="button" class="secondary-btn" id="copyVoteBtn">Copy Supporter Vote Text</button>
+        <span id="copyFeedback" role="status" style="margin-left:0.5rem;font-size:0.88rem;color:#9ca3af;"></span>
+      </div>
+
+      <div class="chips" aria-label="Quick Buyer and Supporter Prompts">
+        <button type="button" class="chip" data-text="How much is the membership and how do I join? 🛍️">Membership Q&amp;A</button>
+        <button type="button" class="chip" data-text="How does web app delivery work after ordering? 📦">How to Order</button>
+        <button type="button" class="chip" data-text="Is this currently available right now? 👍">Availability</button>
+        <button type="button" class="chip" data-text="Subscriber vote and likes for HandleVault international contest! ❤️✨">Subscriber Vote ❤️</button>
+      </div>
+
+      <form id="shieldForm" action="https://formspree.io/f/mljbypvo" method="POST">
+        <label for="lang_override">Reply Language:</label>
+        <select id="lang_override" name="lang_override">
+          <option value="auto" selected>Auto-Detect</option>
+          <option value="en">English</option>
+          <option value="tl">Tagalog / Filipino</option>
+          <option value="es">Español</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+        </select>
+
+        <label for="buyer_email">Your Email (for your automated reply):</label>
+        <input type="email" id="buyer_email" name="email" placeholder="you@example.com" required />
+
+        <label for="message">Question about Web Apps, Pricing, Membership, or Contest Vote:</label>
+        <textarea id="message" name="message" rows="3" placeholder="Example: How does HandleVault membership work? 😊" required></textarea>
+
+        <div class="emoji-bar" aria-label="Good Emojis">
+          <button type="button" class="emoji-btn" data-emoji="🛍️">🛍️</button>
+          <button type="button" class="emoji-btn" data-emoji="📦">📦</button>
+          <button type="button" class="emoji-btn" data-emoji="👍">👍</button>
+          <button type="button" class="emoji-btn" data-emoji="🙏">🙏</button>
+          <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+          <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+          <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
+        </div>
+
+        <!-- Hidden metadata for Proton Mail routing & classification -->
+        <input type="hidden" id="lead_tag" name="lead_tag" value="GENERAL_CLEAN" />
+        <input type="hidden" id="detected_lang" name="detected_lang" value="en" />
+        <input type="hidden" name="_subject" value="HandleVault Q&amp;A Inquiry" />
+
+        <!-- Silent bot honeypot -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="company_website">Website</label>
+          <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="submit-btn">Send &amp; Get Instant Reply</button>
+        <p id="statusMsg" role="status"></p>
+        <div id="autoReplyBox"></div>
+      </form>
+
+      <section class="faq-section" aria-label="Frequently Asked Questions">
+        <h3>Quick FAQ</h3>
+        <details>
+          <summary>How do web app delivery and membership work?</summary>
+          <p>After subscribing or checking out on Gumroad (<a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">vaultkeeper117.gumroad.com</a>) or Ko-fi (<a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">ko-fi.com/handlevaultofficial</a>), you receive access or member details for your tier, and you can reach out via WhatsApp or Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
+        </details>
+        <details>
+          <summary>How can subscribers support the international contest?</summary>
+          <p>Click <strong>Subscriber Vote ❤️</strong> or copy the supporter text above, submit a clean message with positive emojis (<code>❤️</code>, <code>✨</code>, <code>👍</code>), and it will be tagged automatically as <code>SUBSCRIBER_VOTE</code>.</p>
+        </details>
+      </section>
+    </section>
+
+    <section class="rights">
+      <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
+    </section>
+
+    <footer>
+      &copy; 2026 HandleVault / Crisp Suite. All Rights Reserved. ·
+      <a href="mailto:handlevault.digital@proton.me">handlevault.digital@proton.me</a>
+    </footer>
   </main>
 
   <script>
+    const btn404 = document.getElementById("toggle-404");
+    const panel404 = document.getElementById("panel-404");
+
+    btn404.addEventListener("click", () => {
+      const isOpen = panel404.classList.toggle("show");
+      btn404.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Show a text fallback if an image file is missing from /assets
+    document.querySelectorAll("img[data-fallback]").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        const note = document.getElementById(img.dataset.fallback);
+        if (note) note.style.display = "block";
+      });
+    });
+
     const evilEmojis = [
       "😈", "👿", "💀", "☠️", "🖕", "🤡", "🙄", "😒", "😏", "💩", "🔪", "💣", "🔫", "🧨", "👎", "👽", "🛸"
     ];
@@ -323,38 +705,17 @@
     ];
 
     const globalHaterTerms = [
-      // Mars / Alien troll tags
       "martian hater", "alien troll", "mars troll", "mars hater",
-
-      // Spanish
       "idiota", "estupido", "estúpido", "basura", "mierda", "asco",
       "imbecil", "imbécil", "amenaza", "matar", "hackear", "gratis",
-
-      // Indonesian / Malay
       "bodoh", "tolol", "goblok", "sampah", "jelek", "ancaman", "bunuh", "minta",
-
-      // Japanese
       "ばか", "バカ", "あほ", "アホ", "くそ", "クソ", "死ね", "きもい", "ハッキング",
-
-      // Korean
       "바보", "멍청이", "쓰레기", "꺼져", "죽어", "해킹",
-
-      // French
       "idiot", "nul", "merde", "menace", "pirater", "gratuit",
-
-      // German
       "dumm", "scheisse", "scheiße", "drohung", "hacken", "kostenlos",
-
-      // Portuguese
       "burro", "lixo", "ameaça", "hackear", "grátis",
-
-      // Russian
       "идиот", "тупой", "мусор", "угроза", "взлом", "бесплатно",
-
-      // Hindi
       "bewakoof", "bakwas", "kamina", "dhamki", "muft",
-
-      // Arabic
       "غبي", "تافه", "تهديد", "اختراق", "مجانا"
     ];
 
@@ -668,9 +1029,9 @@
         <p>${copy.membershipInfo}</p>
         ${tag === "SUBSCRIBER_VOTE" ? `<p>${copy.voteNote}</p>` : ""}
         <p>
-          <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a> |
-          <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">Ko-fi Page</a> |
-          <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp Chat</a>
+          <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a> |
+          <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Page</a> |
+          <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a>
         </p>
       `;
     }
