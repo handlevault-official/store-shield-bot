@@ -1,19 +1,9 @@
 <div align="center">
 
-![HandleVault Store Shield](./assets/store-shield.mp4)
-
-# HandleVault — Customer Q&A & Store Shield Bot
-
-Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
-
-[Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
-
-**Open 24/7 · Replies Saturdays only**
-
-</div>
+<video src="./assets/store-shield.mp4" autoplay loop muted playsinline width="760"></video>
 
 <details>
-<summary><strong>MVP & Limits</strong></summary>
+<summary><strong>Quick Overview &amp; Shield Details</strong></summary>
 
 <br>
 
@@ -27,6 +17,16 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 **Limits:** the shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
 
 </details>
+
+# HandleVault — Customer Q&A & Store Shield Bot
+
+Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
+
+[Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
+
+**Open 24/7 · Replies Saturdays only**
+
+</div>
 
 <details>
 <summary><strong>Features</strong></summary>
@@ -73,7 +73,7 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 <br>
 
-1. Put `index.html`, `README.md`, and `./assets/store-shield.png` in the repo root.
+1. Put `index.html`, `README.md`, and `./assets/store-shield.mp4` in the repo root.
 2. Confirm `handlevault.digital@proton.me` as the recipient for form `mljbypvo` in Formspree.
 3. Go to `Settings` → `Pages`, pick the branch and the root (`/`) folder.
 4. Test with a clean inquiry, then confirm that blocked or repeat-hater input returns `"Received."`
