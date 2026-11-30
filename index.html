@@ -1,417 +1,413 @@
-#!/usr/bin/env bash
-set -euo pipefail
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandleVault — Customer Q&amp;A</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+    .qa-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: #ffffff;
+    }
+    .chips, .emoji-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    button.chip, button.emoji-btn {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.chip:hover, button.emoji-btn:hover {
+      background: #f3f4f6;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 0.35rem;
+    }
+    .submit-btn {
+      margin-top: 0.75rem;
+      padding: 0.7rem 1.2rem;
+      border: 0;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #statusMsg {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <section class="qa-card" aria-label="HandleVault Customer Q&amp;A">
+    <h2>HandleVault Q&amp;A</h2>
+    <p>May tanong ka ba tungkol sa produkto, presyo, stock, o order? Mag-iwan ng malinaw na tanong dito.</p>
 
-CLEAN_DIR="clean"
-QUARANTINE_DIR="quarantine"
+    <div class="chips" aria-label="Quick Buyer Questions">
+      <button type="button" class="chip" data-text="Magkano po ito at available pa ba? 🛍️">Magkano &amp; Stock?</button>
+      <button type="button" class="chip" data-text="Pa-order po, paano ang delivery? 📦">Paano mag-order?</button>
+      <button type="button" class="chip" data-text="May stock pa po ba nito ngayon? 👍">Availability</button>
+    </div>
 
-mkdir -p "$CLEAN_DIR" "$QUARANTINE_DIR"
+    <form id="shieldForm">
+      <label for="message">Ang tanong mo:</label>
+      <textarea id="message" name="message" rows="3" placeholder="Halimbawa: Magkano ito at paano ang order? 😊" required></textarea>
 
-EVIL_EMOJIS=(
-  "😈"
-  "👿"
-  "💀"
-  "☠️"
-  "🖕"
-  "🤡"
-  "🙄"
-  "😒"
-  "😏"
-  "💩"
-  "🔪"
-  "💣"
-  "🔫"
-  "🧨"
-)
+      <div class="emoji-bar" aria-label="Good Emojis">
+        <button type="button" class="emoji-btn" data-emoji="🛍️">🛍️</button>
+        <button type="button" class="emoji-btn" data-emoji="📦">📦</button>
+        <button type="button" class="emoji-btn" data-emoji="👍">👍</button>
+        <button type="button" class="emoji-btn" data-emoji="🙏">🙏</button>
+        <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+      </div>
 
-HACKING_WORDS=(
-  "ransomware"
-  "keylogger"
-  "bruteforce"
-  "brute force"
-  "sql injection"
-  "mang-hahack"
-  "manghahack"
-  "pangha-hack"
-  "phishing"
-  "malware"
-  "trojan"
-  "spyware"
-  "exploit"
-  "hacking"
-  "hacked"
-  "na-hack"
-  "ihahack"
-  "ihack"
-  "hacker"
-  "ddos"
-  "bypass"
-  "defaced"
-  "hack"
-)
+      <!-- Silent bot trap -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="company_website">Website</label>
+        <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+      </div>
 
-THREAT_WORDS=(
-  "gripuhan kita"
-  "gripuhan"
-  "sasaktan kita"
-  "bubugbugin"
-  "susugurin"
-  "babarilin"
-  "sasaksakin"
-  "papatayin"
-  "lagot ka"
-  "humanda ka"
-)
+      <button type="submit" class="submit-btn">Send Inquiry</button>
+      <p id="statusMsg" role="status"></p>
+    </form>
+  </section>
 
-DRUGS_TERROR_WORDS=(
-  "terrorist"
-  "terorista"
-  "pasasabugin"
-  "bomba"
-  "bomb"
-  "drugs"
-  "droga"
-  "shabu"
-  "marijuana"
-  "weed"
-  "kush"
-  "adik"
-  "nananabog"
-)
+  <script>
+    const evilEmojis = [
+      "😈",
+      "👿",
+      "💀",
+      "☠️",
+      "🖕",
+      "🤡",
+      "🙄",
+      "😒",
+      "😏",
+      "💩",
+      "🔪",
+      "💣",
+      "🔫",
+      "🧨"
+    ];
 
-DEATH_WORDS=(
-  "death"
-  "die"
-  "kill"
-  "mamatay"
-  "patayin"
-)
+    const buyerKeywords = [
+      "order",
+      "buy",
+      "price",
+      "magkano",
+      "available",
+      "stock",
+      "pa-order",
+      "pabili",
+      "shipping",
+      "delivery"
+    ];
 
-SEX_WORDS=(
-  "hubad na picture"
-  "hubad na video"
-  "nakahubad"
-  "hubad"
-  "nudes"
-  "nude"
-  "sex"
-  "xxx"
-  "porn"
-  "bold"
-  "libog"
-  "kantot"
-  "jakol"
-)
+    const buyerEmojis = [
+      "🛍️",
+      "🛒",
+      "📦",
+      "💳",
+      "💰",
+      "💵",
+      "💸",
+      "🏷️",
+      "🚚",
+      "😊",
+      "🙂",
+      "😁",
+      "👍",
+      "🙏",
+      "❤️",
+      "💖",
+      "✨",
+      "🌟",
+      "✅",
+      "💬"
+    ];
 
-DISEASE_WORDS=(
-  "disease"
-  "virus"
-  "infection"
-  "sakit"
-  "nakakahawa"
-  "covid"
-  "cancer"
-)
+    const blockedPatterns = [
+      ...evilEmojis,
+      "http://",
+      "https://",
+      "www.",
+      "ransomware",
+      "keylogger",
+      "bruteforce",
+      "brute force",
+      "sql injection",
+      "mang-hahack",
+      "manghahack",
+      "pangha-hack",
+      "phishing",
+      "malware",
+      "trojan",
+      "spyware",
+      "exploit",
+      "hacking",
+      "hacked",
+      "na-hack",
+      "ihahack",
+      "ihack",
+      "hacker",
+      "ddos",
+      "bypass",
+      "defaced",
+      "hack",
+      "gripuhan kita",
+      "gripuhan",
+      "sasaktan kita",
+      "bubugbugin",
+      "susugurin",
+      "babarilin",
+      "sasaksakin",
+      "papatayin",
+      "lagot ka",
+      "humanda ka",
+      "terrorist",
+      "terorista",
+      "pasasabugin",
+      "bomba",
+      "bomb",
+      "drugs",
+      "droga",
+      "shabu",
+      "marijuana",
+      "weed",
+      "kush",
+      "adik",
+      "nananabog",
+      "death",
+      "die",
+      "kill",
+      "mamatay",
+      "patayin",
+      "hubad na picture",
+      "hubad na video",
+      "nakahubad",
+      "hubad",
+      "nudes",
+      "nude",
+      "sex",
+      "xxx",
+      "porn",
+      "bold",
+      "libog",
+      "kantot",
+      "jakol",
+      "disease",
+      "virus",
+      "infection",
+      "sakit",
+      "nakakahawa",
+      "covid",
+      "cancer",
+      "mental bullying",
+      "bullying",
+      "nag iinsult",
+      "nag-iinsult",
+      "nangiinsulto",
+      "insulting video",
+      "insulting picture",
+      "insulting photo",
+      "mata na pula",
+      "pula ang mata",
+      "namumula ang mata",
+      "mukhang sabog",
+      "sabog",
+      "utak ipis",
+      "utak biya",
+      "utak talangka",
+      "utak lamok",
+      "utak munggo",
+      "walang utak",
+      "makitid ang utak",
+      "kipot ng utak",
+      "wala kang mararating",
+      "walang mararating",
+      "walang utang na loob",
+      "walang kwenta",
+      "walang silbi",
+      "walang alam",
+      "walang hiya",
+      "walanghiya",
+      "walang modo",
+      "talunan",
+      "loser",
+      "basura",
+      "d basura",
+      "di basura",
+      "hindi basura",
+      "parang basura",
+      "basurang",
+      "haha basura",
+      "lol basura",
+      "pangit",
+      "ang pangit",
+      "panget",
+      "ang panget",
+      "d pangit",
+      "di pangit",
+      "hindi pangit",
+      "haha pangit",
+      "haha panget",
+      "lol pangit",
+      "lol panget",
+      "chaka",
+      "shonget",
+      "nakakadiri",
+      "kadiri",
+      "mas maganda ako",
+      "mas maganda",
+      "mas angat",
+      "mas mayaman",
+      "mas sikat",
+      "mas magaling",
+      "kabit",
+      "nanay mo",
+      "mama mo",
+      "ina mo",
+      "pinsan mo",
+      "pamilya mo",
+      "angkan mo",
+      "ampaw",
+      "hampas lupa",
+      "traydor",
+      "sinungaling",
+      "manloloko",
+      "papansin",
+      "inggit",
+      "inggitera",
+      "inggitero",
+      "mayabang",
+      "ambisyosa",
+      "ambisyoso",
+      "pabida",
+      "pa-victim",
+      "sira ulo",
+      "baliw",
+      "loko",
+      "pahingi naman",
+      "pahingi",
+      "pengeng",
+      "penge",
+      "pashare",
+      "paambon",
+      "hingi",
+      "palibre kami",
+      "palibre",
+      "pa-libre",
+      "libre naman",
+      "libre mo",
+      "may pera ka na",
+      "may pera ka",
+      "gcash mo",
+      "pa-gcash",
+      "send gcash",
+      "pasa load",
+      "paload",
+      "pautang",
+      "bobo",
+      "tanga",
+      "gago",
+      "puta",
+      "ulol",
+      "kupal",
+      "buwisit",
+      "leche",
+      "punyeta",
+      "scam",
+      "fake",
+      "free money"
+    ];
 
-PUTDOWN_WORDS=(
-  "mental bullying"
-  "bullying"
-  "nag iinsult"
-  "nag-iinsult"
-  "nangiinsulto"
-  "insulting video"
-  "insulting picture"
-  "insulting photo"
-  "mata na pula"
-  "pula ang mata"
-  "namumula ang mata"
-  "mukhang sabog"
-  "sabog"
-  "utak ipis"
-  "utak biya"
-  "utak talangka"
-  "utak lamok"
-  "utak munggo"
-  "walang utak"
-  "makitid ang utak"
-  "kipot ng utak"
-  "wala kang mararating"
-  "walang mararating"
-  "walang utang na loob"
-  "walang kwenta"
-  "walang silbi"
-  "walang alam"
-  "walang hiya"
-  "walanghiya"
-  "walang modo"
-  "talunan"
-  "loser"
-  "basura"
-  "d basura"
-  "di basura"
-  "hindi basura"
-  "parang basura"
-  "basurang"
-  "haha basura"
-  "lol basura"
-  "pangit"
-  "ang pangit"
-  "panget"
-  "ang panget"
-  "d pangit"
-  "di pangit"
-  "hindi pangit"
-  "haha pangit"
-  "haha panget"
-  "lol pangit"
-  "lol panget"
-  "chaka"
-  "shonget"
-  "nakakadiri"
-  "kadiri"
-  "mas maganda ako"
-  "mas maganda"
-  "mas angat"
-  "mas mayaman"
-  "mas sikat"
-  "mas magaling"
-  "kabit"
-  "nanay mo"
-  "mama mo"
-  "ina mo"
-  "pinsan mo"
-  "pamilya mo"
-  "angkan mo"
-  "ampaw"
-  "hampas lupa"
-  "traydor"
-  "sinungaling"
-  "manloloko"
-  "papansin"
-  "inggit"
-  "inggitera"
-  "inggitero"
-  "mayabang"
-  "ambisyosa"
-  "ambisyoso"
-  "pabida"
-  "pa-victim"
-  "sira ulo"
-  "baliw"
-  "loko"
-)
+    const form = document.getElementById("shieldForm");
+    const messageInput = document.getElementById("message");
+    const statusMsg = document.getElementById("statusMsg");
 
-BEGGING_WORDS=(
-  "pahingi naman"
-  "pahingi"
-  "pengeng"
-  "penge"
-  "pashare"
-  "paambon"
-  "hingi"
-  "palibre kami"
-  "palibre"
-  "pa-libre"
-  "libre naman"
-  "libre mo"
-  "may pera ka na"
-  "may pera ka"
-  "gcash mo"
-  "pa-gcash"
-  "send gcash"
-  "pasa load"
-  "paload"
-  "pautang"
-)
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        messageInput.value = btn.dataset.text || "";
+        messageInput.focus();
+      });
+    });
 
-LINK_WORDS=(
-  "http://"
-  "https://"
-  "www."
-)
+    document.querySelectorAll(".emoji-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const emoji = btn.dataset.emoji || "";
+        messageInput.value = `${messageInput.value} ${emoji}`.trim();
+        messageInput.focus();
+      });
+    });
 
-OFFENSIVE_WORDS=(
-  "bobo"
-  "tanga"
-  "gago"
-  "puta"
-  "ulol"
-  "kupal"
-  "buwisit"
-  "leche"
-  "punyeta"
-  "scam"
-  "fake"
-  "free money"
-)
+    function classifyCleanMessage(rawText, lowerText) {
+      const hasBuyerWord = buyerKeywords.some((term) => lowerText.includes(term));
+      const hasBuyerEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
+      return (hasBuyerWord || hasBuyerEmoji) ? "BUYER_LEAD" : "GENERAL_CLEAN";
+    }
 
-BUYER_KEYWORDS=(
-  "order"
-  "buy"
-  "price"
-  "magkano"
-  "available"
-  "stock"
-  "pa-order"
-  "pabili"
-  "shipping"
-  "delivery"
-)
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-BUYER_EMOJIS=(
-  "🛍️"
-  "🛒"
-  "📦"
-  "💳"
-  "💰"
-  "💵"
-  "💸"
-  "🏷️"
-  "🚚"
-  "😊"
-  "🙂"
-  "😁"
-  "👍"
-  "🙏"
-  "❤️"
-  "💖"
-  "✨"
-  "🌟"
-  "✅"
-  "💬"
-)
+      const honeypot = document.getElementById("company_website").value.trim();
+      const rawText = messageInput.value.trim();
+      const lowerText = rawText.toLowerCase();
 
+      const hasBlocked = blockedPatterns.some((term) => {
+        if (evilEmojis.includes(term)) {
+          return rawText.includes(term);
+        }
+        return lowerText.includes(term);
+      });
 
-INPUT_TEXT="${1:-}"
+      if (honeypot !== "" || hasBlocked || rawText.length < 3) {
+        form.reset();
+        statusMsg.textContent = "Received.";
+        return;
+      }
 
-if [[ -z "$INPUT_TEXT" ]]; then
-  echo "Gamit: $0 \"mensahe o comment na iche-check\""
-  exit 1
-fi
+      const leadTag = classifyCleanMessage(rawText, lowerText);
+      const formattedMessage = `[${leadTag}] ${rawText}`;
+      const encoded = encodeURIComponent(formattedMessage);
 
-LOWER_TEXT="$(printf '\%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
-TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
-REASON=""
+      statusMsg.textContent =
+        leadTag === "BUYER_LEAD"
+          ? "Buyer inquiry verified. Opening WhatsApp..."
+          : "Clean inquiry ready. Opening WhatsApp...";
 
-for emoji in "${EVIL_EMOJIS[@]}"; do
-  if [[ "$INPUT_TEXT" == *"$emoji"* ]]; then
-    REASON="blocked_emoji"
-    break
-  fi
-done
-
-if [[ -z "$REASON" ]]; then
-  for word in "${LINK_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_link"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${HACKING_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_hacking"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${THREAT_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_threat"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${DRUGS_TERROR_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_drugs_terror"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${DEATH_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_death"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${SEX_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_sex"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${DISEASE_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_disease"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${PUTDOWN_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_putdown"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${BEGGING_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_begging"
-      break
-    fi
-  done
-fi
-
-if [[ -z "$REASON" ]]; then
-  for word in "${OFFENSIVE_WORDS[@]}"; do
-    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-      REASON="blocked_offensive"
-      break
-    fi
-  done
-fi
-
-if [[ -n "$REASON" ]]; then
-  # Tahimik na log: timestamp at reason lang, walang alert at walang text ng nagpadala
-  printf '[%s] reason=%s\n' "$TIMESTAMP" "$REASON" >> "$QUARANTINE_DIR/filtered.log"
-  exit 0
-fi
-
-TAG="GENERAL_CLEAN"
-
-for bword in "${BUYER_KEYWORDS[@]}"; do
-  if [[ "$LOWER_TEXT" == *"$bword"* ]]; then
-    TAG="BUYER_LEAD"
-    break
-  fi
-done
-
-if [[ "$TAG" == "GENERAL_CLEAN" ]]; then
-  for bemoji in "${BUYER_EMOJIS[@]}"; do
-    if [[ "$INPUT_TEXT" == *"$bemoji"* ]]; then
-      TAG="BUYER_LEAD"
-      break
-    fi
-  done
-done
-
-printf '[%s] [%s] %s\n' "$TIMESTAMP" "$TAG" "$INPUT_TEXT" >> "$CLEAN_DIR/approved.log"
-printf '%s: %s\n' "$TAG" "$INPUT_TEXT"
+      window.open(`https://wa.me/message/BSTIZAOJHDBXK1?text=${encoded}`, "_blank", "noopener");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
