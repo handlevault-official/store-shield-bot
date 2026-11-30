@@ -239,14 +239,24 @@ const voteSampleText = document.getElementById("voteSampleText");
 const copyFeedback = document.getElementById("copyFeedback");
 
 let isSubmitting = false;
+let memoryHaterHits = 0;
 
 function getHaterHits() {
-  return Number(localStorage.getItem(HATER_STORAGE_KEY) || "0");
+  try {
+    return Number(localStorage.getItem(HATER_STORAGE_KEY) || String(memoryHaterHits));
+  } catch (err) {
+    return memoryHaterHits;
+  }
 }
 
 function recordHaterHit() {
   const nextHits = getHaterHits() + 1;
-  localStorage.setItem(HATER_STORAGE_KEY, String(nextHits));
+  memoryHaterHits = nextHits;
+  try {
+    localStorage.setItem(HATER_STORAGE_KEY, String(nextHits));
+  } catch (err) {
+    // Fallback to memoryHaterHits when storage is unavailable
+  }
   return nextHits;
 }
 
@@ -305,17 +315,18 @@ if (copyVoteBtn && voteSampleText) {
         document.execCommand("copy");
         document.body.removeChild(tempArea);
       }
-      messageInput.value = textToCopy;
-      copyFeedback.textContent = "Copied & loaded into message box!";
+      if (messageInput) messageInput.value = textToCopy;
+      if (copyFeedback) copyFeedback.textContent = "Copied & loaded into message box!";
     } catch (err) {
-      messageInput.value = textToCopy;
-      copyFeedback.textContent = "Loaded into message box!";
+      if (messageInput) messageInput.value = textToCopy;
+      if (copyFeedback) copyFeedback.textContent = "Loaded into message box!";
     }
   });
 }
 
 document.querySelectorAll(".chip").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (!messageInput) return;
     messageInput.value = btn.dataset.text || "";
     messageInput.focus();
   });
@@ -323,6 +334,7 @@ document.querySelectorAll(".chip").forEach((btn) => {
 
 document.querySelectorAll(".emoji-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (!messageInput) return;
     const emoji = btn.dataset.emoji || "";
     messageInput.value = `${messageInput.value} ${emoji}`.trim();
     messageInput.focus();
@@ -340,6 +352,7 @@ function classifyMessage(rawText, lowerText) {
 }
 
 function renderInstantReply(tag, lang) {
+  if (!autoReplyBox) return;
   const copy = i18nReplies[lang] || i18nReplies.en;
   let heading = copy.cleanHead;
   if (tag === "BUYER_LEAD") {
@@ -353,55 +366,72 @@ function renderInstantReply(tag, lang) {
     <p>${copy.membershipInfo}</p>
     ${tag === "SUBSCRIBER_VOTE" ? `<p>${copy.voteNote}</p>` : ""}
     <p>
-      <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener">Gumroad Store</a> |
-      <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener">Ko-fi Page</a> |
-      <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp Chat</a>
+      <a href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a> |
+      <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Page</a> |
+      <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener noreferrer">WhatsApp Chat</a>
     </p>
   `;
 }
 
-shieldForm.addEventListener("submit", async function (e) {
-  e.preventDefault();
+if (shieldForm) {
+  shieldForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (isSubmitting) return;
 
-  const honeypot = document.getElementById("company_website").value.trim();
-  const buyerEmail = document.getElementById("buyer_email").value.trim();
-  const rawText = messageInput.value.trim();
-  const lowerText = rawText.toLowerCase();
+    const honeypotEl = document.getElementById("company_website");
+    const buyerEmailEl = document.getElementById("buyer_email");
+    const honeypot = honeypotEl ? honeypotEl.value.trim() : "";
+    const buyerEmail = buyerEmailEl ? buyerEmailEl.value.trim() : "";
+    const rawText = messageInput ? messageInput.value.trim() : "";
+    const lowerText = rawText.toLowerCase();
 
-  const haterSignal = isRepeatHaterInput(rawText, lowerText);
-  const currentHits = haterSignal ? recordHaterHit() : getHaterHits();
+    const haterSignal = isRepeatHaterInput(rawText, lowerText);
+    const currentHits = haterSignal ? recordHaterHit() : getHaterHits();
 
-  const hasBlocked = blockedPatterns.some((term) => textContainsTerm(rawText, lowerText, term));
+    const hasBlocked = blockedPatterns.some((term) => textContainsTerm(rawText, lowerText, term));
 
-  if (honeypot !== "" || hasBlocked || rawText.length < 3 || !buyerEmail || currentHits > MAX_HATER_HITS) {
-    shieldForm.reset();
-    autoReplyBox.innerHTML = "";
-    statusMsg.textContent = "Received.";
-    return;
-  }
-
-  const tag = classifyMessage(rawText, lowerText);
-  const lang = detectLanguage(rawText, lowerText);
-  const copy = i18nReplies[lang] || i18nReplies.en;
-
-  leadTagInput.value = tag;
-  detectedLangInput.value = lang;
-
-  try {
-    const response = await fetch(shieldForm.action, {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(shieldForm)
-    });
-
-    if (response.ok) {
-      statusMsg.textContent = copy.sent;
-      renderInstantReply(tag, lang);
+    if (honeypot !== "" || hasBlocked || rawText.length < 3 || !buyerEmail || currentHits > MAX_HATER_HITS) {
       shieldForm.reset();
-    } else {
-      statusMsg.textContent = copy.errorSend;
+      if (autoReplyBox) autoReplyBox.innerHTML = "";
+      if (statusMsg) statusMsg.textContent = "Received.";
+      return;
     }
-  } catch (err) {
-    statusMsg.textContent = copy.offline;
-  }
-});
+
+    const tag = classifyMessage(rawText, lowerText);
+    const lang = detectLanguage(rawText, lowerText);
+    const copy = i18nReplies[lang] || i18nReplies.en;
+
+    if (leadTagInput) leadTagInput.value = tag;
+    if (detectedLangInput) detectedLangInput.value = lang;
+
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+
+    try {
+      const response = await fetch(shieldForm.action, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(shieldForm)
+      });
+
+      if (response.ok) {
+        if (statusMsg) statusMsg.textContent = copy.sent;
+        renderInstantReply(tag, lang);
+        shieldForm.reset();
+      } else if (statusMsg) {
+        statusMsg.textContent = copy.errorSend;
+      }
+    } catch (err) {
+      if (statusMsg) statusMsg.textContent = copy.offline;
+    } finally {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send & Get Instant Reply";
+      }
+    }
+  });
+}
