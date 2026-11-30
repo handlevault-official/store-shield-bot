@@ -3,7 +3,7 @@
 ![HandleVault Store Shield](./assets/store-shield.png)
 
 <details>
-<summary><strong>Quick Shield &amp; Bot Overview</strong></summary>
+<summary><strong>Quick Shield & Bot Overview</strong></summary>
 
 <br>
 
@@ -27,17 +27,6 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 **Open 24/7 · Replies Saturdays only**
 
 </div>
-
-## MVP & Limits
-
-- [x] Customer inquiry form sent through Formspree
-- [x] 12-language auto-detection with a manual override
-- [x] Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
-- [x] Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit
-- [x] Supporter vote helper and FAQ accordion
-- [x] Free hosting on GitHub Pages, no backend
-
-**Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
 
 ## Features
 
