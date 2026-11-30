@@ -96,318 +96,154 @@
         <label for="company_website">Website</label>
         <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
       </div>
+      
+       <form id="shieldForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+  <label for="buyer_email">Email mo (para sa automated reply):</label>
+  <input type="email" id="buyer_email" name="email" placeholder="you@example.com" required />
 
-      <button type="submit" class="submit-btn">Send Inquiry</button>
-      <p id="statusMsg" role="status"></p>
-    </form>
-  </section>
+  <label for="message">Tanong tungkol sa Web App, Presyo, o Membership:</label>
+  <textarea id="message" name="message" rows="3" placeholder="Halimbawa: Magkano ang Web App o membership? 🛍️" required></textarea>
 
-  <script>
-    const evilEmojis = [
-      "😈",
-      "👿",
-      "💀",
-      "☠️",
-      "🖕",
-      "🤡",
-      "🙄",
-      "😒",
-      "😏",
-      "💩",
-      "🔪",
-      "💣",
-      "🔫",
-      "🧨"
-    ];
+  <!-- Hidden metadata para alam mo agad sa Proton Mail kung BUYER_LEAD -->
+  <input type="hidden" id="lead_tag" name="lead_tag" value="GENERAL_CLEAN" />
+  <input type="hidden" name="_subject" value="HandleVault Q&A Inquiry" />
 
-    const buyerKeywords = [
-      "order",
-      "buy",
-      "price",
-      "magkano",
-      "available",
-      "stock",
-      "pa-order",
-      "pabili",
-      "shipping",
-      "delivery"
-    ];
+  <!-- Silent bot honeypot -->
+  <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+    <label for="company_website">Website</label>
+    <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+  </div>
 
-    const buyerEmojis = [
-      "🛍️",
-      "🛒",
-      "📦",
-      "💳",
-      "💰",
-      "💵",
-      "💸",
-      "🏷️",
-      "🚚",
-      "😊",
-      "🙂",
-      "😁",
-      "👍",
-      "🙏",
-      "❤️",
-      "💖",
-      "✨",
-      "🌟",
-      "✅",
-      "💬"
-    ];
+  <button type="submit">Send &amp; Get Instant Reply</button>
+  <p id="statusMsg" role="status"></p>
+  <div id="autoReplyBox"></div>
+</form>
 
-    const blockedPatterns = [
-      ...evilEmojis,
-      "http://",
-      "https://",
-      "www.",
-      "ransomware",
-      "keylogger",
-      "bruteforce",
-      "brute force",
-      "sql injection",
-      "mang-hahack",
-      "manghahack",
-      "pangha-hack",
-      "phishing",
-      "malware",
-      "trojan",
-      "spyware",
-      "exploit",
-      "hacking",
-      "hacked",
-      "na-hack",
-      "ihahack",
-      "ihack",
-      "hacker",
-      "ddos",
-      "bypass",
-      "defaced",
-      "hack",
-      "gripuhan kita",
-      "gripuhan",
-      "sasaktan kita",
-      "bubugbugin",
-      "susugurin",
-      "babarilin",
-      "sasaksakin",
-      "papatayin",
-      "lagot ka",
-      "humanda ka",
-      "terrorist",
-      "terorista",
-      "pasasabugin",
-      "bomba",
-      "bomb",
-      "drugs",
-      "droga",
-      "shabu",
-      "marijuana",
-      "weed",
-      "kush",
-      "adik",
-      "nananabog",
-      "death",
-      "die",
-      "kill",
-      "mamatay",
-      "patayin",
-      "hubad na picture",
-      "hubad na video",
-      "nakahubad",
-      "hubad",
-      "nudes",
-      "nude",
-      "sex",
-      "xxx",
-      "porn",
-      "bold",
-      "libog",
-      "kantot",
-      "jakol",
-      "disease",
-      "virus",
-      "infection",
-      "sakit",
-      "nakakahawa",
-      "covid",
-      "cancer",
-      "mental bullying",
-      "bullying",
-      "nag iinsult",
-      "nag-iinsult",
-      "nangiinsulto",
-      "insulting video",
-      "insulting picture",
-      "insulting photo",
-      "mata na pula",
-      "pula ang mata",
-      "namumula ang mata",
-      "mukhang sabog",
-      "sabog",
-      "utak ipis",
-      "utak biya",
-      "utak talangka",
-      "utak lamok",
-      "utak munggo",
-      "walang utak",
-      "makitid ang utak",
-      "kipot ng utak",
-      "wala kang mararating",
-      "walang mararating",
-      "walang utang na loob",
-      "walang kwenta",
-      "walang silbi",
-      "walang alam",
-      "walang hiya",
-      "walanghiya",
-      "walang modo",
-      "talunan",
-      "loser",
-      "basura",
-      "d basura",
-      "di basura",
-      "hindi basura",
-      "parang basura",
-      "basurang",
-      "haha basura",
-      "lol basura",
-      "pangit",
-      "ang pangit",
-      "panget",
-      "ang panget",
-      "d pangit",
-      "di pangit",
-      "hindi pangit",
-      "haha pangit",
-      "haha panget",
-      "lol pangit",
-      "lol panget",
-      "chaka",
-      "shonget",
-      "nakakadiri",
-      "kadiri",
-      "mas maganda ako",
-      "mas maganda",
-      "mas angat",
-      "mas mayaman",
-      "mas sikat",
-      "mas magaling",
-      "kabit",
-      "nanay mo",
-      "mama mo",
-      "ina mo",
-      "pinsan mo",
-      "pamilya mo",
-      "angkan mo",
-      "ampaw",
-      "hampas lupa",
-      "traydor",
-      "sinungaling",
-      "manloloko",
-      "papansin",
-      "inggit",
-      "inggitera",
-      "inggitero",
-      "mayabang",
-      "ambisyosa",
-      "ambisyoso",
-      "pabida",
-      "pa-victim",
-      "sira ulo",
-      "baliw",
-      "loko",
-      "pahingi naman",
-      "pahingi",
-      "pengeng",
-      "penge",
-      "pashare",
-      "paambon",
-      "hingi",
-      "palibre kami",
-      "palibre",
-      "pa-libre",
-      "libre naman",
-      "libre mo",
-      "may pera ka na",
-      "may pera ka",
-      "gcash mo",
-      "pa-gcash",
-      "send gcash",
-      "pasa load",
-      "paload",
-      "pautang",
-      "bobo",
-      "tanga",
-      "gago",
-      "puta",
-      "ulol",
-      "kupal",
-      "buwisit",
-      "leche",
-      "punyeta",
-      "scam",
-      "fake",
-      "free money"
-    ];
+<script>
+  const evilEmojis = [
+    "😈", "👿", "💀", "☠️", "🖕", "🤡", "🙄", "😒", "😏", "💩", "🔪", "💣", "🔫", "🧨"
+  ];
 
-    const form = document.getElementById("shieldForm");
-    const messageInput = document.getElementById("message");
-    const statusMsg = document.getElementById("statusMsg");
+  const buyerKeywords = [
+    "order", "buy", "price", "magkano", "available", "stock",
+    "pa-order", "pabili", "shipping", "delivery", "membership", "member", "app", "web app"
+  ];
 
-    document.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        messageInput.value = btn.dataset.text || "";
-        messageInput.focus();
-      });
+  const buyerEmojis = [
+    "🛍️", "🛒", "📦", "💳", "💰", "💵", "💸", "🏷️", "🚚",
+    "😊", "🙂", "😁", "👍", "🙏", "❤️", "💖", "✨", "🌟", "✅", "💬"
+  ];
+
+  const blockedPatterns = [
+    ...evilEmojis,
+    "http://", "https://", "www.",
+    "ransomware", "keylogger", "bruteforce", "brute force", "sql injection",
+    "mang-hahack", "manghahack", "pangha-hack", "phishing", "malware", "trojan",
+    "spyware", "exploit", "hacking", "hacked", "na-hack", "ihahack", "ihack",
+    "hacker", "ddos", "bypass", "defaced", "hack",
+    "gripuhan kita", "gripuhan", "sasaktan kita", "bubugbugin", "susugurin",
+    "babarilin", "sasaksakin", "papatayin", "lagot ka", "humanda ka",
+    "terrorist", "terorista", "pasasabugin", "bomba", "bomb",
+    "drugs", "droga", "shabu", "marijuana", "weed", "kush", "adik", "nananabog",
+    "death", "die", "kill", "mamatay", "patayin",
+    "hubad na picture", "hubad na video", "nakahubad", "hubad", "nudes", "nude",
+    "sex", "xxx", "porn", "bold", "libog", "kantot", "jakol",
+    "disease", "virus", "infection", "sakit", "nakakahawa", "covid", "cancer",
+    "mental bullying", "bullying", "nag iinsult", "nag-iinsult", "nangiinsulto",
+    "insulting video", "insulting picture", "insulting photo",
+    "mata na pula", "pula ang mata", "namumula ang mata", "mukhang sabog", "sabog",
+    "utak ipis", "utak biya", "utak talangka", "utak lamok", "utak munggo",
+    "walang utak", "makitid ang utak", "kipot ng utak",
+    "wala kang mararating", "walang mararating", "walang utang na loob",
+    "walang kwenta", "walang silbi", "walang alam", "walang hiya", "walanghiya",
+    "walang modo", "talunan", "loser", "basura", "d basura", "di basura",
+    "hindi basura", "parang basura", "basurang", "haha basura", "lol basura",
+    "pangit", "ang pangit", "panget", "ang panget", "d pangit", "di pangit",
+    "hindi pangit", "haha pangit", "haha panget", "lol pangit", "lol panget",
+    "chaka", "shonget", "nakakadiri", "kadiri",
+    "mas maganda ako", "mas maganda", "mas angat", "mas mayaman", "mas sikat", "mas magaling",
+    "kabit", "nanay mo", "mama mo", "ina mo", "pinsan mo", "pamilya mo", "angkan mo",
+    "ampaw", "hampas lupa", "traydor", "sinungaling", "manloloko", "papansin",
+    "inggit", "inggitera", "inggitero", "mayabang", "ambisyosa", "ambisyoso",
+    "pabida", "pa-victim", "sira ulo", "baliw", "loko",
+    "pahingi naman", "pahingi", "pengeng", "penge", "pashare", "paambon", "hingi",
+    "palibre kami", "palibre", "pa-libre", "libre naman", "libre mo",
+    "may pera ka na", "may pera ka", "gcash mo", "pa-gcash", "send gcash",
+    "pasa load", "paload", "pautang",
+    "bobo", "tanga", "gago", "puta", "ulol", "kupal", "buwisit", "leche", "punyeta",
+    "scam", "fake", "free money"
+  ];
+
+  const shieldForm = document.getElementById("shieldForm");
+  const statusMsg = document.getElementById("statusMsg");
+  const autoReplyBox = document.getElementById("autoReplyBox");
+  const leadTagInput = document.getElementById("lead_tag");
+
+  function classifyMessage(rawText, lowerText) {
+    const hasWord = buyerKeywords.some((term) => lowerText.includes(term));
+    const hasEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
+    return (hasWord || hasEmoji) ? "BUYER_LEAD" : "GENERAL_CLEAN";
+  }
+
+  function renderInstantReply(tag) {
+    const prefix = tag === "BUYER_LEAD"
+      ? "Salamat sa inquiry mo (BUYER_LEAD)!"
+      : "Salamat sa tanong mo!";
+
+    autoReplyBox.innerHTML = `
+      <p><strong>${prefix}</strong></p>
+      <p>Para sa Web Apps at Membership ng HandleVault, pwede ka mag-checkout o mag-subscribe sa Gumroad o Ko-fi, o mag-message nang direkta sa WhatsApp / Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
+      <p>
+        <a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad Store</a> |
+        <a href="https://ko-fi.com/" target="_blank" rel="noopener">Ko-fi Page</a> |
+        <a href="https://wa.me/message/BSTIZAOJHDBXK1" target="_blank" rel="noopener">WhatsApp Chat</a>
+      </p>
+    `;
+  }
+
+  shieldForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const honeypot = document.getElementById("company_website").value.trim();
+    const buyerEmail = document.getElementById("buyer_email").value.trim();
+    const rawText = document.getElementById("message").value.trim();
+    const lowerText = rawText.toLowerCase();
+
+    const hasBlocked = blockedPatterns.some((term) => {
+      if (evilEmojis.includes(term)) {
+        return rawText.includes(term);
+      }
+      return lowerText.includes(term);
     });
 
-    document.querySelectorAll(".emoji-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const emoji = btn.dataset.emoji || "";
-        messageInput.value = `${messageInput.value} ${emoji}`.trim();
-        messageInput.focus();
-      });
-    });
-
-    function classifyCleanMessage(rawText, lowerText) {
-      const hasBuyerWord = buyerKeywords.some((term) => lowerText.includes(term));
-      const hasBuyerEmoji = buyerEmojis.some((emoji) => rawText.includes(emoji));
-      return (hasBuyerWord || hasBuyerEmoji) ? "BUYER_LEAD" : "GENERAL_CLEAN";
+    if (honeypot !== "" || hasBlocked || rawText.length < 3 || !buyerEmail) {
+      shieldForm.reset();
+      autoReplyBox.innerHTML = "";
+      statusMsg.textContent = "Received.";
+      return;
     }
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    const tag = classifyMessage(rawText, lowerText);
+    leadTagInput.value = tag;
 
-      const honeypot = document.getElementById("company_website").value.trim();
-      const rawText = messageInput.value.trim();
-      const lowerText = rawText.toLowerCase();
-
-      const hasBlocked = blockedPatterns.some((term) => {
-        if (evilEmojis.includes(term)) {
-          return rawText.includes(term);
-        }
-        return lowerText.includes(term);
+    try {
+      const response = await fetch(shieldForm.action, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(shieldForm)
       });
 
-      if (honeypot !== "" || hasBlocked || rawText.length < 3) {
-        form.reset();
-        statusMsg.textContent = "Received.";
-        return;
+      if (response.ok) {
+        statusMsg.textContent = "Naipadala na sa HandleVault at may automated reply sa baba:";
+        renderInstantReply(tag);
+        shieldForm.reset();
+      } else {
+        statusMsg.textContent = "May isyu sa pagpapadala. Pwede mo ring i-email ang handlevault.digital@proton.me.";
       }
-
-      const leadTag = classifyCleanMessage(rawText, lowerText);
-      const formattedMessage = `[${leadTag}] ${rawText}`;
-      const encoded = encodeURIComponent(formattedMessage);
-
-      statusMsg.textContent =
-        leadTag === "BUYER_LEAD"
-          ? "Buyer inquiry verified. Opening WhatsApp..."
-          : "Clean inquiry ready. Opening WhatsApp...";
-
-      window.open(`https://wa.me/message/BSTIZAOJHDBXK1?text=${encoded}`, "_blank", "noopener");
-      form.reset();
-    });
-  </script>
-</body>
-</html>
+    } catch (err) {
+      statusMsg.textContent = "Walang koneksyon ngayon. Pwede mo ring i-email ang handlevault.digital@proton.me.";
+    }
+  });
+</script>
+      
+                    
