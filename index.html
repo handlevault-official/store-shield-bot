@@ -396,11 +396,21 @@ if [[ -n "$REASON" ]]; then
 fi
 
 TAG="GENERAL_CLEAN"
+
 for bword in "${BUYER_KEYWORDS[@]}"; do
   if [[ "$LOWER_TEXT" == *"$bword"* ]]; then
     TAG="BUYER_LEAD"
     break
   fi
+done
+
+if [[ "$TAG" == "GENERAL_CLEAN" ]]; then
+  for bemoji in "${BUYER_EMOJIS[@]}"; do
+    if [[ "$INPUT_TEXT" == *"$bemoji"* ]]; then
+      TAG="BUYER_LEAD"
+      break
+    fi
+  done
 done
 
 printf '[%s] [%s] %s\n' "$TIMESTAMP" "$TAG" "$INPUT_TEXT" >> "$CLEAN_DIR/approved.log"
