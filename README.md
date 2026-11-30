@@ -5,16 +5,13 @@
 <details>
 <summary><strong>Quick Shield & Bot Overview</strong></summary>
 
-<br>
-
-- [x] Customer inquiry form sent through Formspree (`https://formspree.io/f/mljbypvo`)
-- [x] 12-language auto-detection with a manual override (`lang_override`)
-- [x] Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
-- [x] Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit (`localStorage` max `2` hits)
-- [x] Supporter vote helper and FAQ accordion
-- [x] Free hosting on GitHub Pages, no backend
-
-**Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
+- Customer inquiry form sent through Formspree (`https://formspree.io/f/mljbypvo`)
+- 12-language auto-detection with a manual override (`lang_override`)
+- Lead tags: `BUYER_LEAD`, `SUBSCRIBER_VOTE`, `GENERAL_CLEAN`
+- Silent shield: honeypot, blocked words, evil emojis, repeat-hater limit (`localStorage` max `2` hits)
+- Supporter vote helper and FAQ accordion
+- Free hosting on GitHub Pages, no backend
+- **Limits:** The shield runs in the browser, so clearing browser data resets the repeat-hater count. Replies are handled by hand on Saturdays.
 
 </details>
 
