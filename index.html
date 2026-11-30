@@ -23,6 +23,32 @@ EVIL_EMOJIS=(
   "🧨"
 )
 
+HACKING_WORDS=(
+  "ransomware"
+  "keylogger"
+  "bruteforce"
+  "brute force"
+  "sql injection"
+  "mang-hahack"
+  "manghahack"
+  "pangha-hack"
+  "phishing"
+  "malware"
+  "trojan"
+  "spyware"
+  "exploit"
+  "hacking"
+  "hacked"
+  "na-hack"
+  "ihahack"
+  "ihack"
+  "hacker"
+  "ddos"
+  "bypass"
+  "defaced"
+  "hack"
+)
+
 THREAT_WORDS=(
   "gripuhan kita"
   "gripuhan"
@@ -238,7 +264,7 @@ if [[ -z "$INPUT_TEXT" ]]; then
   exit 1
 fi
 
-LOWER_TEXT="$(printf '%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
+LOWER_TEXT="$(printf '\%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 REASON=""
 
@@ -253,6 +279,15 @@ if [[ -z "$REASON" ]]; then
   for word in "${LINK_WORDS[@]}"; do
     if [[ "$LOWER_TEXT" == *"$word"* ]]; then
       REASON="blocked_link"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$REASON" ]]; then
+  for word in "${HACKING_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_hacking"
       break
     fi
   done
