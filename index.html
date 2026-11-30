@@ -6,6 +6,23 @@ QUARANTINE_DIR="quarantine"
 
 mkdir -p "$CLEAN_DIR" "$QUARANTINE_DIR"
 
+EVIL_EMOJIS=(
+  "😈"
+  "👿"
+  "💀"
+  "☠️"
+  "🖕"
+  "🤡"
+  "🙄"
+  "😒"
+  "😏"
+  "💩"
+  "🔪"
+  "💣"
+  "🔫"
+  "🧨"
+)
+
 THREAT_WORDS=(
   "gripuhan kita"
   "gripuhan"
@@ -225,12 +242,21 @@ LOWER_TEXT="$(printf '%s' "$INPUT_TEXT" | tr '[:upper:]' '[:lower:]')"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 REASON=""
 
-for word in "${LINK_WORDS[@]}"; do
-  if [[ "$LOWER_TEXT" == *"$word"* ]]; then
-    REASON="blocked_link"
+for emoji in "${EVIL_EMOJIS[@]}"; do
+  if [[ "$INPUT_TEXT" == *"$emoji"* ]]; then
+    REASON="blocked_emoji"
     break
   fi
 done
+
+if [[ -z "$REASON" ]]; then
+  for word in "${LINK_WORDS[@]}"; do
+    if [[ "$LOWER_TEXT" == *"$word"* ]]; then
+      REASON="blocked_link"
+      break
+    fi
+  done
+fi
 
 if [[ -z "$REASON" ]]; then
   for word in "${THREAT_WORDS[@]}"; do
