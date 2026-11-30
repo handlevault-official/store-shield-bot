@@ -7,25 +7,36 @@
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 640px;
+      max-width: 680px;
       margin: 2rem auto;
       padding: 0 1rem;
       line-height: 1.5;
       color: #1f2937;
+      background: #f3f4f6;
     }
     .qa-card {
       border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 14px;
+      padding: 1.35rem;
       background: #ffffff;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
     }
-    .offer-box {
+    .offer-box, .contest-box {
       background: #f9fafb;
       border: 1px solid #e5e7eb;
       border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin: 0.75rem 0;
+      padding: 0.9rem 1rem;
+      margin: 0.85rem 0;
       font-size: 0.95rem;
+    }
+    .contest-quote {
+      background: #ffffff;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      margin: 0.5rem 0 0.65rem;
+      font-size: 0.92rem;
+      color: #111827;
     }
     .chips, .emoji-bar {
       display: flex;
@@ -33,7 +44,7 @@
       gap: 0.5rem;
       margin: 0.75rem 0;
     }
-    button.chip, button.emoji-btn {
+    button.chip, button.emoji-btn, button.secondary-btn {
       border: 1px solid #d1d5db;
       background: #f9fafb;
       border-radius: 999px;
@@ -41,15 +52,15 @@
       cursor: pointer;
       font-size: 0.9rem;
     }
-    button.chip:hover, button.emoji-btn:hover {
+    button.chip:hover, button.emoji-btn:hover, button.secondary-btn:hover {
       background: #f3f4f6;
     }
     label {
       display: block;
-      margin-top: 0.65rem;
+      margin-top: 0.7rem;
       font-weight: 500;
     }
-    textarea, input[type="text"], input[type="email"] {
+    textarea, input[type="text"], input[type="email"], select {
       width: 100%;
       box-sizing: border-box;
       padding: 0.7rem;
@@ -57,16 +68,20 @@
       border-radius: 8px;
       font-size: 1rem;
       margin-top: 0.35rem;
+      background: #ffffff;
     }
     .submit-btn {
-      margin-top: 0.85rem;
-      padding: 0.7rem 1.2rem;
+      margin-top: 0.9rem;
+      padding: 0.75rem 1.25rem;
       border: 0;
       border-radius: 8px;
       background: #111827;
       color: #ffffff;
       font-size: 1rem;
       cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #1f2937;
     }
     .hp-field {
       position: absolute;
@@ -89,15 +104,43 @@
     #autoReplyBox:empty {
       display: none;
     }
+    .faq-section {
+      margin-top: 1.25rem;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1rem;
+    }
+    details {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.6rem;
+      background: #fafafa;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details p {
+      margin: 0.5rem 0 0;
+      font-size: 0.93rem;
+      color: #374151;
+    }
   </style>
 </head>
 <body>
   <section class="qa-card" aria-label="HandleVault Customer Q&amp;A">
     <h2>HandleVault Q&amp;A</h2>
-    <p>May tanong ka ba tungkol sa produkto, presyo, stock, web app, membership, o order? Mag-iwan ng malinaw na tanong dito.</p>
+    <p>May tanong ka ba tungkol sa Web Apps, presyo, stock, membership, o international contest vote? Mag-iwan ng malinaw na tanong dito sa kahit anong wika.</p>
 
     <div class="offer-box">
       <strong>HandleVault Web Apps &amp; Membership:</strong> Makakakuha ka ng access sa aming web apps, updates, at member perks sa pamamagitan ng Gumroad o Ko-fi, o magtanong nang direkta rito sa kahit anong wika.
+    </div>
+
+    <div class="contest-box" aria-label="International Contest Subscriber Support">
+      <strong>International Contest — Likes, Hearts &amp; Subscriber Votes:</strong>
+      <div class="contest-quote" id="voteSampleText">Subscriber vote and likes for HandleVault international contest! ❤️✨👍</div>
+      <button type="button" class="secondary-btn" id="copyVoteBtn">Copy Supporter Vote Text</button>
+      <span id="copyFeedback" role="status" style="margin-left:0.5rem;font-size:0.88rem;color:#374151;"></span>
     </div>
 
     <div class="chips" aria-label="Quick Buyer and Supporter Buttons">
@@ -108,6 +151,23 @@
     </div>
 
     <form id="shieldForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label for="lang_override">Wika ng sagot (Language):</label>
+      <select id="lang_override" name="lang_override">
+        <option value="auto" selected>Auto-Detect (Awtomatikong piliin)</option>
+        <option value="tl">Tagalog / Filipino</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+      </select>
+
       <label for="buyer_email">Email mo (para sa automated reply):</label>
       <input type="email" id="buyer_email" name="email" placeholder="you@example.com" required />
 
@@ -139,6 +199,18 @@
       <p id="statusMsg" role="status"></p>
       <div id="autoReplyBox"></div>
     </form>
+
+    <div class="faq-section" aria-label="Frequently Asked Questions">
+      <h3>Mabilisang Gabay (FAQ)</h3>
+      <details>
+        <summary>Paano gumagana ang Web Apps delivery at Membership?</summary>
+        <p>Pagkatapos mag-subscribe o mag-checkout sa Gumroad o Ko-fi, makukuha mo ang access link o member details ayon sa napiling tier, at pwede kang magtanong sa WhatsApp o Proton Mail (<code>handlevault.digital@proton.me</code>).</p>
+      </details>
+      <details>
+        <summary>Paano sumusuporta ang subscribers sa international contest?</summary>
+        <p>I-click ang <strong>Subscriber Vote ❤️</strong> o kopyahin ang supporter text sa itaas, mag-iwan ng malinis na mensahe na may good emojis (<code>❤️</code>, <code>✨</code>, <code>👍</code>), at awtomatiko itong ma-ta-tag bilang <code>SUBSCRIBER_VOTE</code>.</p>
+      </details>
+    </div>
   </section>
 
   <script>
@@ -372,10 +444,14 @@
 
     const shieldForm = document.getElementById("shieldForm");
     const messageInput = document.getElementById("message");
+    const langOverrideSelect = document.getElementById("lang_override");
     const statusMsg = document.getElementById("statusMsg");
     const autoReplyBox = document.getElementById("autoReplyBox");
     const leadTagInput = document.getElementById("lead_tag");
     const detectedLangInput = document.getElementById("detected_lang");
+    const copyVoteBtn = document.getElementById("copyVoteBtn");
+    const voteSampleText = document.getElementById("voteSampleText");
+    const copyFeedback = document.getElementById("copyFeedback");
 
     function getHaterHits() {
       return Number(localStorage.getItem(HATER_STORAGE_KEY) || "0");
@@ -398,6 +474,9 @@
     }
 
     function detectLanguage(rawText, lowerText) {
+      const selectedLang = langOverrideSelect ? langOverrideSelect.value : "auto";
+      if (selectedLang && selectedLang !== "auto") return selectedLang;
+
       if (/[\u3040-\u30ff]/.test(rawText)) return "ja";
       if (/[\uac00-\ud7af]/.test(rawText)) return "ko";
       if (/[\u0400-\u04ff]/.test(rawText)) return "ru";
@@ -423,6 +502,29 @@
       if (ptWords.some((w) => lowerText.includes(w))) return "pt";
 
       return "en";
+    }
+
+    if (copyVoteBtn && voteSampleText) {
+      copyVoteBtn.addEventListener("click", async () => {
+        const textToCopy = voteSampleText.textContent.trim();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            const tempArea = document.createElement("textarea");
+            tempArea.value = textToCopy;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+          }
+          messageInput.value = textToCopy;
+          copyFeedback.textContent = "Copied & loaded into message box!";
+        } catch (err) {
+          messageInput.value = textToCopy;
+          copyFeedback.textContent = "Loaded into message box!";
+        }
+      });
     }
 
     document.querySelectorAll(".chip").forEach((btn) => {
