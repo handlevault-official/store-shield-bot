@@ -2,6 +2,8 @@
 
 ![HandleVault Store Shield](./assets/store-shield.png)
 
+[🚀 Open Live View](https://handlevault-official.github.io/store-shield-bot/)
+
 <details>
 <summary><strong>Quick Shield & Bot Overview</strong></summary>
 
@@ -11,7 +13,7 @@
 
 Static web app on **GitHub Pages** for customer questions, web app and membership inquiries, and contest supporter messages, with spam and repeat haters quietly filtered out.
 
-[Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
+[🚀 Open Live View](https://handlevault-official.github.io/store-shield-bot/) · [5-in-1 Notion Profiler & Bio Studio](https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/) · [Gumroad](https://vaultkeeper117.gumroad.com) · [Ko-fi](https://ko-fi.com/handlevaultofficial) · [WhatsApp](https://wa.me/message/BSTIZAOJHDBXK1)
 
 **Open 24/7 · Replies Saturdays only**
 
@@ -34,6 +36,8 @@ Static web app on **GitHub Pages** for customer questions, web app and membershi
 
 ## Channels and Endpoints
 
+- **Live View (GitHub Pages):** `https://handlevault-official.github.io/store-shield-bot/`
+- **5-in-1 Notion Profiler & Bio Studio:** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
 - **Form backend (Formspree):** `https://formspree.io/f/mljbypvo`
 - **Recipient email:** `handlevault.digital@proton.me`
 - **Gumroad:** `https://vaultkeeper117.gumroad.com`
